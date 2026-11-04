@@ -1,0 +1,584 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 55;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D068A650309B9BFD00D34163 /* FoodGuardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A64F309B9BFD00D34163 /* FoodGuardApp.swift */; };
+		D068A652309B9BFD00D34163 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A651309B9BFD00D34163 /* ContentView.swift */; };
+		D068A654309B9BFE00D34163 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D068A653309B9BFE00D34163 /* Assets.xcassets */; };
+		D068A657309B9BFE00D34163 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D068A656309B9BFE00D34163 /* Preview Assets.xcassets */; };
+		D068A661309B9BFE00D34163 /* FoodGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A660309B9BFE00D34163 /* FoodGuardTests.swift */; };
+		D068A66B309B9BFE00D34163 /* FoodGuardUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A66A309B9BFE00D34163 /* FoodGuardUITests.swift */; };
+		D068A66D309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A66C309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D068A65D309B9BFE00D34163 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D068A644309B9BFC00D34163 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D068A64B309B9BFD00D34163;
+			remoteInfo = FoodGuard;
+		};
+		D068A667309B9BFE00D34163 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D068A644309B9BFC00D34163 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D068A64B309B9BFD00D34163;
+			remoteInfo = FoodGuard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		D068A64C309B9BFD00D34163 /* FoodGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FoodGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D068A64F309B9BFD00D34163 /* FoodGuardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardApp.swift; sourceTree = "<group>"; };
+		D068A651309B9BFD00D34163 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		D068A653309B9BFE00D34163 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D068A656309B9BFE00D34163 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		D068A65C309B9BFE00D34163 /* FoodGuardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FoodGuardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D068A660309B9BFE00D34163 /* FoodGuardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardTests.swift; sourceTree = "<group>"; };
+		D068A666309B9BFE00D34163 /* FoodGuardUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FoodGuardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D068A66A309B9BFE00D34163 /* FoodGuardUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardUITests.swift; sourceTree = "<group>"; };
+		D068A66C309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardUITestsLaunchTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D068A649309B9BFD00D34163 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D068A659309B9BFE00D34163 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D068A663309B9BFE00D34163 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D068A643309B9BFC00D34163 = {
+			isa = PBXGroup;
+			children = (
+				D068A64E309B9BFD00D34163 /* FoodGuard */,
+				D068A65F309B9BFE00D34163 /* FoodGuardTests */,
+				D068A669309B9BFE00D34163 /* FoodGuardUITests */,
+				D068A64D309B9BFD00D34163 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D068A64D309B9BFD00D34163 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D068A64C309B9BFD00D34163 /* FoodGuard.app */,
+				D068A65C309B9BFE00D34163 /* FoodGuardTests.xctest */,
+				D068A666309B9BFE00D34163 /* FoodGuardUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D068A64E309B9BFD00D34163 /* FoodGuard */ = {
+			isa = PBXGroup;
+			children = (
+				D068A64F309B9BFD00D34163 /* FoodGuardApp.swift */,
+				D068A651309B9BFD00D34163 /* ContentView.swift */,
+				D068A653309B9BFE00D34163 /* Assets.xcassets */,
+				D068A655309B9BFE00D34163 /* Preview Content */,
+			);
+			path = FoodGuard;
+			sourceTree = "<group>";
+		};
+		D068A655309B9BFE00D34163 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				D068A656309B9BFE00D34163 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		D068A65F309B9BFE00D34163 /* FoodGuardTests */ = {
+			isa = PBXGroup;
+			children = (
+				D068A660309B9BFE00D34163 /* FoodGuardTests.swift */,
+			);
+			path = FoodGuardTests;
+			sourceTree = "<group>";
+		};
+		D068A669309B9BFE00D34163 /* FoodGuardUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D068A66A309B9BFE00D34163 /* FoodGuardUITests.swift */,
+				D068A66C309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift */,
+			);
+			path = FoodGuardUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D068A64B309B9BFD00D34163 /* FoodGuard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D068A670309B9BFE00D34163 /* Build configuration list for PBXNativeTarget "FoodGuard" */;
+			buildPhases = (
+				D068A648309B9BFD00D34163 /* Sources */,
+				D068A649309B9BFD00D34163 /* Frameworks */,
+				D068A64A309B9BFD00D34163 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FoodGuard;
+			productName = FoodGuard;
+			productReference = D068A64C309B9BFD00D34163 /* FoodGuard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D068A65B309B9BFE00D34163 /* FoodGuardTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D068A673309B9BFE00D34163 /* Build configuration list for PBXNativeTarget "FoodGuardTests" */;
+			buildPhases = (
+				D068A658309B9BFE00D34163 /* Sources */,
+				D068A659309B9BFE00D34163 /* Frameworks */,
+				D068A65A309B9BFE00D34163 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D068A65E309B9BFE00D34163 /* PBXTargetDependency */,
+			);
+			name = FoodGuardTests;
+			productName = FoodGuardTests;
+			productReference = D068A65C309B9BFE00D34163 /* FoodGuardTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D068A665309B9BFE00D34163 /* FoodGuardUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D068A676309B9BFE00D34163 /* Build configuration list for PBXNativeTarget "FoodGuardUITests" */;
+			buildPhases = (
+				D068A662309B9BFE00D34163 /* Sources */,
+				D068A663309B9BFE00D34163 /* Frameworks */,
+				D068A664309B9BFE00D34163 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D068A668309B9BFE00D34163 /* PBXTargetDependency */,
+			);
+			name = FoodGuardUITests;
+			productName = FoodGuardUITests;
+			productReference = D068A666309B9BFE00D34163 /* FoodGuardUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D068A644309B9BFC00D34163 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1320;
+				LastUpgradeCheck = 1320;
+				TargetAttributes = {
+					D068A64B309B9BFD00D34163 = {
+						CreatedOnToolsVersion = 13.2.1;
+					};
+					D068A65B309B9BFE00D34163 = {
+						CreatedOnToolsVersion = 13.2.1;
+						TestTargetID = D068A64B309B9BFD00D34163;
+					};
+					D068A665309B9BFE00D34163 = {
+						CreatedOnToolsVersion = 13.2.1;
+						TestTargetID = D068A64B309B9BFD00D34163;
+					};
+				};
+			};
+			buildConfigurationList = D068A647309B9BFC00D34163 /* Build configuration list for PBXProject "FoodGuard" */;
+			compatibilityVersion = "Xcode 13.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D068A643309B9BFC00D34163;
+			productRefGroup = D068A64D309B9BFD00D34163 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D068A64B309B9BFD00D34163 /* FoodGuard */,
+				D068A65B309B9BFE00D34163 /* FoodGuardTests */,
+				D068A665309B9BFE00D34163 /* FoodGuardUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D068A64A309B9BFD00D34163 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D068A657309B9BFE00D34163 /* Preview Assets.xcassets in Resources */,
+				D068A654309B9BFE00D34163 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D068A65A309B9BFE00D34163 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D068A664309B9BFE00D34163 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D068A648309B9BFD00D34163 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D068A652309B9BFD00D34163 /* ContentView.swift in Sources */,
+				D068A650309B9BFD00D34163 /* FoodGuardApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D068A658309B9BFE00D34163 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D068A661309B9BFE00D34163 /* FoodGuardTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D068A662309B9BFE00D34163 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D068A66D309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift in Sources */,
+				D068A66B309B9BFE00D34163 /* FoodGuardUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D068A65E309B9BFE00D34163 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D068A64B309B9BFD00D34163 /* FoodGuard */;
+			targetProxy = D068A65D309B9BFE00D34163 /* PBXContainerItemProxy */;
+		};
+		D068A668309B9BFE00D34163 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D068A64B309B9BFD00D34163 /* FoodGuard */;
+			targetProxy = D068A667309B9BFE00D34163 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		D068A66E309B9BFE00D34163 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D068A66F309B9BFE00D34163 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D068A671309B9BFE00D34163 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"FoodGuard/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = untitled.FoodGuard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D068A672309B9BFE00D34163 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"FoodGuard/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = untitled.FoodGuard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D068A674309B9BFE00D34163 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = untitled.FoodGuardTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FoodGuard.app/FoodGuard";
+			};
+			name = Debug;
+		};
+		D068A675309B9BFE00D34163 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = untitled.FoodGuardTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FoodGuard.app/FoodGuard";
+			};
+			name = Release;
+		};
+		D068A677309B9BFE00D34163 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = untitled.FoodGuardUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FoodGuard;
+			};
+			name = Debug;
+		};
+		D068A678309B9BFE00D34163 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = untitled.FoodGuardUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FoodGuard;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D068A647309B9BFC00D34163 /* Build configuration list for PBXProject "FoodGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D068A66E309B9BFE00D34163 /* Debug */,
+				D068A66F309B9BFE00D34163 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D068A670309B9BFE00D34163 /* Build configuration list for PBXNativeTarget "FoodGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D068A671309B9BFE00D34163 /* Debug */,
+				D068A672309B9BFE00D34163 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D068A673309B9BFE00D34163 /* Build configuration list for PBXNativeTarget "FoodGuardTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D068A674309B9BFE00D34163 /* Debug */,
+				D068A675309B9BFE00D34163 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D068A676309B9BFE00D34163 /* Build configuration list for PBXNativeTarget "FoodGuardUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D068A677309B9BFE00D34163 /* Debug */,
+				D068A678309B9BFE00D34163 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D068A644309B9BFC00D34163 /* Project object */;
+}
