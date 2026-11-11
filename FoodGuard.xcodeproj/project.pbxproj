@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D05C8A6D30A4642400FC8E2D /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05C8A6C30A4642400FC8E2D /* Product.swift */; };
+		D05C8A6F30A4649300FC8E2D /* ProductManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05C8A6E30A4649300FC8E2D /* ProductManager.swift */; };
+		D05C8A7130A465B000FC8E2D /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05C8A7030A465B000FC8E2D /* Category.swift */; };
 		D068A650309B9BFD00D34163 /* FoodGuardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A64F309B9BFD00D34163 /* FoodGuardApp.swift */; };
 		D068A652309B9BFD00D34163 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A651309B9BFD00D34163 /* ContentView.swift */; };
 		D068A654309B9BFE00D34163 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D068A653309B9BFE00D34163 /* Assets.xcassets */; };
@@ -14,6 +17,8 @@
 		D068A661309B9BFE00D34163 /* FoodGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A660309B9BFE00D34163 /* FoodGuardTests.swift */; };
 		D068A66B309B9BFE00D34163 /* FoodGuardUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A66A309B9BFE00D34163 /* FoodGuardUITests.swift */; };
 		D068A66D309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A66C309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift */; };
+		D09C110730A4684E00EFBA68 /* PersistentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09C110630A4684E00EFBA68 /* PersistentStore.swift */; };
+		D09C110930A4716800EFBA68 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09C110830A4716800EFBA68 /* Theme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,6 +39,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		D05C8A6C30A4642400FC8E2D /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
+		D05C8A6E30A4649300FC8E2D /* ProductManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductManager.swift; sourceTree = "<group>"; };
+		D05C8A7030A465B000FC8E2D /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
 		D068A64C309B9BFD00D34163 /* FoodGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FoodGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D068A64F309B9BFD00D34163 /* FoodGuardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardApp.swift; sourceTree = "<group>"; };
 		D068A651309B9BFD00D34163 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -44,6 +52,8 @@
 		D068A666309B9BFE00D34163 /* FoodGuardUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FoodGuardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D068A66A309B9BFE00D34163 /* FoodGuardUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardUITests.swift; sourceTree = "<group>"; };
 		D068A66C309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		D09C110630A4684E00EFBA68 /* PersistentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentStore.swift; sourceTree = "<group>"; };
+		D09C110830A4716800EFBA68 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,6 +104,11 @@
 		D068A64E309B9BFD00D34163 /* FoodGuard */ = {
 			isa = PBXGroup;
 			children = (
+				D09C110630A4684E00EFBA68 /* PersistentStore.swift */,
+				D09C110830A4716800EFBA68 /* Theme.swift */,
+				D05C8A7030A465B000FC8E2D /* Category.swift */,
+				D05C8A6E30A4649300FC8E2D /* ProductManager.swift */,
+				D05C8A6C30A4642400FC8E2D /* Product.swift */,
 				D068A64F309B9BFD00D34163 /* FoodGuardApp.swift */,
 				D068A651309B9BFD00D34163 /* ContentView.swift */,
 				D068A653309B9BFE00D34163 /* Assets.xcassets */,
@@ -258,7 +273,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				D068A652309B9BFD00D34163 /* ContentView.swift in Sources */,
+				D05C8A7130A465B000FC8E2D /* Category.swift in Sources */,
+				D05C8A6D30A4642400FC8E2D /* Product.swift in Sources */,
 				D068A650309B9BFD00D34163 /* FoodGuardApp.swift in Sources */,
+				D09C110730A4684E00EFBA68 /* PersistentStore.swift in Sources */,
+				D05C8A6F30A4649300FC8E2D /* ProductManager.swift in Sources */,
+				D09C110930A4716800EFBA68 /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

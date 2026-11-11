@@ -1,12 +1,5 @@
 import SwiftUI
 
-private enum AppTheme {
-    static let green = Color(red: 0.10, green: 0.51, blue: 0.24)
-    static let lightGreen = Color(red: 0.92, green: 0.97, blue: 0.91)
-    static let background = Color(red: 0.98, green: 0.98, blue: 0.97)
-    static let secondary = Color(red: 0.39, green: 0.42, blue: 0.43)
-}
-
 private enum AppTab: Hashable {
     case home, products, scan, statistics, more
 }
@@ -18,59 +11,23 @@ private enum ProductFilter: String, CaseIterable, Identifiable {
     var id: Self { self }
 }
 
-private struct FoodProduct: Identifiable, Hashable {
-    let id: UUID
-    let name: String
-    let category: String
-    let imageName: String
-    let daysLeft: Int
-
-    init(id: UUID = UUID(), name: String, category: String, imageName: String, daysLeft: Int) {
-        self.id = id
-        self.name = name
-        self.category = category
-        self.imageName = imageName
-        self.daysLeft = daysLeft
-    }
-
-    var expiryText: String {
-        if daysLeft < 0 { return "Po terminie" }
-        if daysLeft == 0 { return "Kończy się dzisiaj" }
-        if daysLeft == 1 { return "Kończy się za 1 dzień" }
-        return "Kończy się za \(daysLeft) dni"
-    }
-
-    var statusColor: Color {
-        if daysLeft <= 1 { return .red }
-        if daysLeft <= 3 { return .orange }
-        return AppTheme.green
-    }
-}
-
-private let sampleProducts = [
-    FoodProduct(name: "Jogurt naturalny", category: "Nabiał", imageName: "yogurt", daysLeft: 1),
-    FoodProduct(name: "Pomidory", category: "Warzywa", imageName: "tomatoes", daysLeft: 2),
-    FoodProduct(name: "Pierś z kurczaka", category: "Mięso", imageName: "chicken", daysLeft: 3),
-    FoodProduct(name: "Mleko 2%", category: "Nabiał", imageName: "milk", daysLeft: 5),
-    FoodProduct(name: "Jabłka", category: "Owoce", imageName: "apple.circle.fill", daysLeft: 6),
-    FoodProduct(name: "Makaron", category: "Produkty suche", imageName: "takeoutbag.and.cup.and.straw.fill", daysLeft: 12)
-]
-
 struct ContentView: View {
+    // use productStore.items.remove / append and it will be automatically saved to disk, loaded on startup
+    @EnvironmentObject private var productStore: PersistentStore<Product>
+    
     @State private var selectedTab: AppTab = .home
-    @State private var products = sampleProducts
     @State private var scannerPresented = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
             NavigationView {
-                    HomeView(products: products, showProducts: { selectedTab = .products })
+                HomeView(showProducts: { selectedTab = .products })
             }
             .tabItem { Label("Start", systemImage: "house.fill") }
             .tag(AppTab.home)
 
             NavigationView {
-                    ProductsView(products: products)
+                    ProductsView()
             }
             .tabItem { Label("Produkty", systemImage: "list.bullet.rectangle.fill") }
             .tag(AppTab.products)
@@ -102,7 +59,7 @@ struct ContentView: View {
         }) {
             NavigationView {
                 ScannerView { product in
-                    products.insert(product, at: 0)
+                    productStore.items.insert(product, at: 0)
                     scannerPresented = false
                     selectedTab = .products
                 }
@@ -112,7 +69,8 @@ struct ContentView: View {
 }
 
 private struct HomeView: View {
-    let products: [FoodProduct]
+    @EnvironmentObject private var productStore: PersistentStore<Product>
+
     let showProducts: () -> Void
 
     var body: some View {
@@ -164,7 +122,7 @@ private struct HomeView: View {
                 .foregroundStyle(AppTheme.green)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("Masz \(products.filter { $0.daysLeft <= 3 }.count) produkty")
+                Text("Masz \(productStore.items.filter { $0.daysLeft <= 3 }.count) produkty")
                     .font(.headline)
                 Text("do zużycia w ciągu najbliższych 3 dni.")
                     .font(.caption)
@@ -191,7 +149,7 @@ private struct HomeView: View {
                     .labelStyle(.titleAndIcon)
             }
 
-            ForEach(products.prefix(4)) { product in
+            ForEach(productStore.items.prefix(4)) { product in
                 NavigationLink(destination: ProductDetailView(product: product)) {
                     ProductRow(product: product)
                 }
@@ -202,13 +160,14 @@ private struct HomeView: View {
 }
 
 private struct ProductsView: View {
-    let products: [FoodProduct]
+    @EnvironmentObject private var productStore: PersistentStore<Product>
+
     @State private var filter: ProductFilter = .all
     @State private var searchText = ""
 
-    private var visibleProducts: [FoodProduct] {
-        guard !searchText.isEmpty else { return products }
-        return products.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+    private var visibleProducts: [Product] {
+        guard !searchText.isEmpty else { return productStore.items }
+        return productStore.items.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
     }
 
     var body: some View {
@@ -252,7 +211,7 @@ private struct ProductsView: View {
 }
 
 private struct ProductRow: View {
-    let product: FoodProduct
+    let product: Product
 
     var body: some View {
         HStack(spacing: 12) {
@@ -265,7 +224,7 @@ private struct ProductRow: View {
                     .font(.headline)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                Text(product.category)
+                Text(product.category.name)
                     .font(.subheadline)
                     .foregroundStyle(AppTheme.secondary)
                 Label(product.expiryText, systemImage: "clock.fill")
@@ -290,7 +249,7 @@ private struct ProductRow: View {
 }
 
 private struct ProductImage: View {
-    let product: FoodProduct
+    let product: Product
 
     var body: some View {
         if UIImage(named: product.imageName) != nil {
@@ -325,7 +284,7 @@ private struct FilterChip: View {
 }
 
 private struct ProductDetailView: View {
-    let product: FoodProduct
+    let product: Product
 
     var body: some View {
         ScrollView {
@@ -337,7 +296,7 @@ private struct ProductDetailView: View {
 
                 VStack(alignment: .leading, spacing: 14) {
                     Text(product.name).font(.title2.bold())
-                    Label(product.category, systemImage: "tag")
+                    Label(product.category.name, systemImage: "tag")
                     Label(product.expiryText, systemImage: "calendar")
                         .foregroundStyle(product.statusColor)
                     Divider()
@@ -359,7 +318,7 @@ private struct ProductDetailView: View {
 }
 
 private struct ScannerView: View {
-    let onSave: (FoodProduct) -> Void
+    let onSave: (Product) -> Void
     @State private var scanned = false
 
     var body: some View {
@@ -381,7 +340,7 @@ private struct ScannerView: View {
 
             Button {
                 if scanned {
-                    onSave(FoodProduct(name: "Jogurt naturalny 400 g", category: "Nabiał", imageName: "yogurt", daysLeft: 7))
+                    onSave(Product(name: "Jogurt naturalny 400 g", category: Category(name: "Nabiał", iconName: ""), imageName: "yogurt", expiryDate: Date()))
                 } else {
                     withAnimation { scanned = true }
                 }
@@ -550,5 +509,6 @@ private struct MoreView: View {
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ContentView()
+            .environmentObject(PersistentStore<Product>(fileName: "preview_products.json", defaultItems: defaultProducts))
     }
 }
