@@ -146,7 +146,10 @@ private struct HomeView: View {
             }
 
             Spacer()
-            Button("Powiadomienia", systemImage: "bell") { }
+            
+            Button(action: {}) {
+                Label("Powiadomienia", systemImage: "bell")
+            }
                 .labelStyle(.iconOnly)
                 .font(.title3)
                 .foregroundStyle(.primary)
@@ -179,7 +182,10 @@ private struct HomeView: View {
                 Text("Najbliżej terminu")
                     .font(.title3.bold())
                 Spacer()
-                Button("Zobacz wszystkie", systemImage: "chevron.right", action: showProducts)
+                Button(action: showProducts)
+                {
+                    Label("Zobacz wszystkie", systemImage: "chevron.right")
+                }
                     .font(.subheadline)
                     .foregroundStyle(AppTheme.secondary)
                     .labelStyle(.titleAndIcon)
@@ -524,7 +530,10 @@ private struct MoreView: View {
                 HStack {
                     TextField("Nazwa kategorii", text: $categoryName)
                         .textFieldStyle(.roundedBorder)
-                    Button("Dodaj", systemImage: "plus") { categoryName = "" }
+                    Button(action: { categoryName = "" })
+                    {
+                        Label("Dodaj", systemImage: "plus")
+                    }
                         .labelStyle(.iconOnly)
                         .buttonStyle(.borderedProminent)
                         .tint(AppTheme.green)
@@ -538,6 +547,8 @@ private struct MoreView: View {
     }
 }
 
-#Preview {
-    ContentView()
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }
