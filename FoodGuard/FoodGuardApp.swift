@@ -1,6 +1,6 @@
 import SwiftUI
 
-    @main
+	@main
 struct FoodGuardApp: App {
     @StateObject private var productStore = PersistentStore<Product>(
         fileName: "products.json",
@@ -8,7 +8,7 @@ struct FoodGuardApp: App {
     )
 
     var body: some Scene {
-        WindowGroup {
+        WindowGroup {	
             ContentView()
                 .environmentObject(productStore)
         }

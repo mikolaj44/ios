@@ -58,11 +58,7 @@ struct ContentView: View {
             if selectedTab == .scan { selectedTab = .home }
         }) {
             NavigationView {
-                ScannerView { product in
-                    productStore.items.insert(product, at: 0)
-                    scannerPresented = false
-                    selectedTab = .products
-                }
+                ScannerView(isPresented: $scannerPresented)
             }
         }
     }
@@ -318,8 +314,11 @@ private struct ProductDetailView: View {
 }
 
 private struct ScannerView: View {
-    let onSave: (Product) -> Void
     @State private var scanned = false
+    
+    @Binding var isPresented: Bool
+    
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(spacing: 24) {
@@ -335,23 +334,45 @@ private struct ScannerView: View {
 
             Text(scanned ? "Znaleziono produkt" : "Umieść kod kreskowy w ramce")
                 .font(.title3.bold())
+            // todo: get from some predefined set of products based on the QR code
             Text(scanned ? "Jogurt naturalny 400 g" : "Skanowanie rozpocznie się automatycznie")
                 .foregroundStyle(AppTheme.secondary)
 
-            Button {
-                if scanned {
-                    onSave(Product(name: "Jogurt naturalny 400 g", category: Category(name: "Nabiał", iconName: ""), imageName: "yogurt", expiryDate: Date()))
-                } else {
-                    withAnimation { scanned = true }
+            if scanned {
+                VStack(spacing: 12) {
+                    // todo: pass the inferred product here, but as a temporary, don't push it to productsStore yet
+                    NavigationLink(destination: EditProductView(product: defaultProducts[0], isEdit: false, isPresented: $isPresented)) {
+                        Text("Dalej")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(AppTheme.green)
+
+                    Button(action: {
+                        dismiss()
+                    }) {
+                        Text("Powrot")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(AppTheme.green)
                 }
-            } label: {
-                Text(scanned ? "Dodaj produkt" : "Symuluj skanowanie")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(AppTheme.green)
+                        } else {
+                            Button {
+                                withAnimation { scanned = true }
+                            } label: {
+                                Text("Symuluj skanowanie")
+                                    .font(.headline)
+                                    .frame(maxWidth: .infinity)
+                                    .padding()
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(AppTheme.green)
+                        }
             Spacer()
         }
         .padding(20)

@@ -3,22 +3,24 @@ import SwiftUI
 
 struct Product: Identifiable, Hashable, Codable {
     let id: UUID
-    let name: String
-    let category: Category
-    let imageName: String
-    let expiryDate: Date
+    var name: String
+    var quantity: Int
+    var category: Category
+    var imageName: String
+    var expirationDate: Date
     
-    init(id: UUID = UUID(), name: String, category: Category, imageName: String, expiryDate: Date) {
+    init(id: UUID = UUID(), name: String, quantity: Int = 1, category: Category, imageName: String, expirationDate: Date) {
         self.id = id
         self.name = name
+        self.quantity = quantity
         self.category = category
         self.imageName = imageName
-        self.expiryDate = expiryDate
+        self.expirationDate = expirationDate
     }
     
     var daysLeft : Int {
         let currDate = Date()
-        return Calendar.current.dateComponents([.day], from: currDate, to: expiryDate).day ?? 0
+        return Calendar.current.dateComponents([.day], from: currDate, to: expirationDate).day ?? 0
     }
 
     var expiryText: String {

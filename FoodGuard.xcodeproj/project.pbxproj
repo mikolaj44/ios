@@ -19,6 +19,7 @@
 		D068A66D309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D068A66C309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift */; };
 		D09C110730A4684E00EFBA68 /* PersistentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09C110630A4684E00EFBA68 /* PersistentStore.swift */; };
 		D09C110930A4716800EFBA68 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09C110830A4716800EFBA68 /* Theme.swift */; };
+		D0A396DF30A4AC6D00C3B5F6 /* EditProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A396DE30A4AC6D00C3B5F6 /* EditProductView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -54,6 +55,7 @@
 		D068A66C309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		D09C110630A4684E00EFBA68 /* PersistentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentStore.swift; sourceTree = "<group>"; };
 		D09C110830A4716800EFBA68 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		D0A396DE30A4AC6D00C3B5F6 /* EditProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProductView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -104,6 +106,7 @@
 		D068A64E309B9BFD00D34163 /* FoodGuard */ = {
 			isa = PBXGroup;
 			children = (
+				D0A396DD30A4AC5300C3B5F6 /* Views */,
 				D09C110630A4684E00EFBA68 /* PersistentStore.swift */,
 				D09C110830A4716800EFBA68 /* Theme.swift */,
 				D05C8A7030A465B000FC8E2D /* Category.swift */,
@@ -140,6 +143,14 @@
 				D068A66C309B9BFE00D34163 /* FoodGuardUITestsLaunchTests.swift */,
 			);
 			path = FoodGuardUITests;
+			sourceTree = "<group>";
+		};
+		D0A396DD30A4AC5300C3B5F6 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D0A396DE30A4AC6D00C3B5F6 /* EditProductView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -274,6 +285,7 @@
 			files = (
 				D068A652309B9BFD00D34163 /* ContentView.swift in Sources */,
 				D05C8A7130A465B000FC8E2D /* Category.swift in Sources */,
+				D0A396DF30A4AC6D00C3B5F6 /* EditProductView.swift in Sources */,
 				D05C8A6D30A4642400FC8E2D /* Product.swift in Sources */,
 				D068A650309B9BFD00D34163 /* FoodGuardApp.swift in Sources */,
 				D09C110730A4684E00EFBA68 /* PersistentStore.swift in Sources */,
