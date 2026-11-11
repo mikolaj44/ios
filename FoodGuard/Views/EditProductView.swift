@@ -74,12 +74,10 @@ struct EditProductView: View {
 
     var body: some View {
         ZStack {
-            // One soft gray behind the header and the cards
             Color(.systemGroupedBackground)
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                // Header
                 HStack(spacing: 10) {
                     Button(action: { goBack() }) {
                         Image(systemName: "chevron.left")
@@ -103,8 +101,6 @@ struct EditProductView: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 32) {
-
-                        // Product card
                         HStack(spacing: 16) {
                             Image(product.imageName)
                                 .resizable()
@@ -129,7 +125,6 @@ struct EditProductView: View {
                         .background(Color(.systemBackground))
                         .clipShape(RoundedRectangle(cornerRadius: 16))
 
-                        // Podstawowe informacje
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Podstawowe informacje")
                                 .font(.subheadline)
@@ -167,7 +162,6 @@ struct EditProductView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                         }
 
-                        // Z kodu kreskowego
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Z kodu kreskowego")
                                 .font(.subheadline)
@@ -181,7 +175,6 @@ struct EditProductView: View {
                                         .foregroundColor(.primary)
                                     Spacer()
 
-                                    // Formatted date badge with an invisible picker on top
                                     Text(expirationText)
                                         .font(.subheadline)
                                         .padding(.horizontal, 14)
@@ -203,11 +196,16 @@ struct EditProductView: View {
                                         .foregroundColor(.primary)
                                     Spacer()
                                     HStack(spacing: 4) {
-                                        Text(product.category.name)
-                                            .foregroundColor(.secondary)
+                                        // todo: return the category from here and set it
+                                        NavigationLink(destination: EditCategoriesView()) {
+                                            Text(product.category.name)
+                                                .foregroundColor(.secondary)
+                                        }
                                         Image(systemName: "chevron.right")
                                             .font(.footnote)
                                             .foregroundColor(Color(.tertiaryLabel))
+                                        .buttonStyle(.borderedProminent)
+                                        .tint(AppTheme.green)
                                     }
                                 }
                                 .frame(minHeight: 50)
@@ -218,7 +216,6 @@ struct EditProductView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                         }
 
-                        // Glass button
                         Button(action: {
                             editOrAddProduct()
                         }) {
