@@ -7,8 +7,8 @@ struct EditProductView: View {
     let isEdit: Bool
     
     @State private var productName: String
-    @State private var quantity: Int = 1
-    @State private var expirationDate = Date()
+    @State private var quantity: Int
+    @State private var expirationDate: Date
     @State private var productCategory: Category
     
     @Environment(\.dismiss) private var dismiss
@@ -197,8 +197,8 @@ struct EditProductView: View {
                                     Spacer()
                                     HStack(spacing: 4) {
                                         // todo: return the category from here and set it
-                                        NavigationLink(destination: EditCategoriesView()) {
-                                            Text(product.category.name)
+                                        NavigationLink(destination: EditCategoriesView(selectedCategory: $productCategory)) {
+                                            Text("\(productCategory.name)")
                                                 .foregroundColor(.secondary)
                                         }
                                         Image(systemName: "chevron.right")
