@@ -386,7 +386,9 @@ private struct StatisticsView: View {
         ("Tydz. 1", 0.7, 0.25), ("Tydz. 2", 0.45, 0.5),
         ("Tydz. 3", 0.85, 0.2), ("Tydz. 4", 0.65, 0.4)
     ]
-
+    private let used = 5;
+    private let thrown = 3;
+    private let active = 3;
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
@@ -418,16 +420,17 @@ private struct StatisticsView: View {
     private var summaryCard: some View {
         HStack(spacing: 24) {
             ZStack {
-                Circle().stroke(Color.orange.opacity(0.3), lineWidth: 12)
-                Circle().trim(from: 0, to: 0.72).stroke(Color.orange, style: StrokeStyle(lineWidth: 12, lineCap: .round)).rotationEffect(.degrees(-90))
-                VStack { Text("24").font(.title.bold()); Text("produkty\nłącznie").font(.caption2).multilineTextAlignment(.center) }
+                Circle().stroke(Color.gray.opacity(0.3), lineWidth: 12)
+                Circle().trim(from: 0, to: (Double(used+thrown)/Double(used+thrown+active))).stroke(Color.orange, style: StrokeStyle(lineWidth: 12, lineCap: .round)).rotationEffect(.degrees(-90))
+                Circle().trim(from: 0, to: (Double(used)/Double(used+thrown+active))).stroke(AppTheme.green, style: StrokeStyle(lineWidth: 12, lineCap: .round)).rotationEffect(.degrees(-90))
+                VStack { Text("\(used+thrown+active)").font(.title.bold()); Text("produkty\nłącznie").font(.caption2).multilineTextAlignment(.center) }
             }
             .frame(width: 120, height: 120)
 
             VStack(alignment: .leading, spacing: 12) {
-                StatLine(color: AppTheme.green, title: "Zużyte produkty", value: "18")
-                StatLine(color: .orange, title: "Wyrzucone produkty", value: "3")
-                StatLine(color: .gray, title: "Aktywne produkty", value: "3")
+                StatLine(color: AppTheme.green, title: "Zużyte produkty", value: String(used))
+                StatLine(color: .orange, title: "Wyrzucone produkty", value: String(thrown))
+                StatLine(color: .gray, title: "Aktywne produkty", value: String(active))
             }
         }
         .padding(18)
