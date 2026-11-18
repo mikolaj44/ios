@@ -4,7 +4,7 @@ Implementacja używa standardowych kontrolek SwiftUI zgodnych z iOS 15.2.
 Zakładki: Start, Produkty, Statystyki, Więcej. Skaner i ręczne dodawanie są
 dostępne przez przycisk aparatu (w skanerze jest opcja dodania ręcznego).
 Więcej otwiera menu „Jak używać?” i „Informacje”. Kategorie, powiadomienia
-i bezpośrednie dodawanie są dostępne także w menu ustawień w Statystykach.
+i bezpośrednie dodawanie są dostępne także po przytrzymaniu nagłówka Statystyki.
 Dzwonek na ekranie Start otwiera aktywne produkty posortowane terminem,
 bez filtrów. Karty po dotknięciu odsuwają się, odsłaniając Zużyj/Edytuj/Wyrzuć.
 „Jak używać?” odtwarza przykładowy strumień Apple w natywnym odtwarzaczu;
@@ -42,17 +42,32 @@ docelowy film instruktażowy można podmienić w TutorialView.
 11. Formularz dodawania i edycji ma kartę produktu, grupowane pola i przycisk
     zapisu. Przejście do kategorii i powrót nie mogą zgubić zmian formularza.
     Plus kategorii otwiera panel z X, polem Nazwa i niebieskim zatwierdzeniem.
-    Na iOS 16+ panel ma wysokość 220 pkt; na iOS 15 używa prezentacji systemowej.
+    Pod nazwą ustaw przewidywany okres ważności w dniach. Zapisana kategoria
+    ma zachować ten okres po ponownym uruchomieniu. Na iOS 16+ panel ma
+    wysokość 320 pkt; na iOS 15 używa prezentacji systemowej.
+12. Zmień kategorię w dodawaniu i edycji: termin ma zostać ustawiony na dzisiaj
+    plus okres kategorii. Kategoria bez ustawionego okresu zachowuje datę.
+    Ręczna korekta daty po wyborze kategorii musi zostać zachowana po zapisie.
+    Okres istniejącej kategorii można zmienić w menu po jej przytrzymaniu.
+13. Zeskanuj produkt z obrazem w Open Food Facts: zdjęcie musi pojawić się
+    w formularzu, na liście i w historii. Przy braku obrazu lub awarii sieci
+    widoczna jest ikona zastępcza. Adres zdjęcia jest zapisywany z produktem.
+14. Statystyki: przełącz 4/8/12 tygodni; sprawdź pierścień, legendę, słupki
+    i zerowy stan bez produktów. Ilości w słupkach muszą sumować się do zużytych
+    i wyrzuconych w wybranym okresie. Bieżący tydzień jest ostatnim słupkiem.
 
 ## Dane i ograniczenia
 
 - Stare produkty bez statusu są odczytywane jako aktywne, bez zmiany UUID.
 - Nieudany odczyt pliku blokuje jego nadpisanie; interfejs zgłasza błąd.
-- Historia zachowuje datę operacji i ilość, wykres obejmuje ostatnie 28 dni.
+- Historia zachowuje datę operacji i ilość. Statystyki obejmują wybrane 4/8/12
+  tygodni kalendarzowych, z bieżącym tygodniem włącznie. Pierścień obejmuje
+  zużyte/wyrzucone w tym okresie oraz wszystkie obecnie aktywne produkty.
 - Statystyki dotyczą sztuk, nie kilogramów ani oszczędności finansowych.
 - EAN identyfikuje rodzaj produktu, nie datę partii; datę podaje użytkownik.
   Opcjonalny szacunek pochodzi wyłącznie z okresu ustawionego przez użytkownika
-  dla kategorii (przycisk suwaków na liście kategorii). Zastosowanie jest jawne.
+  dla kategorii. Zmiana kategorii automatycznie nadpisuje datę: dzisiaj + okres.
+  Bez ustawionego okresu termin pozostaje bez zmian; użytkownik może go poprawić.
 - Open Food Facts: https://world.openfoodfacts.org, dane na licencji ODbL.
 - Maksymalnie 60 najbliższych przypomnień; plan odświeża się po zmianach
   produktów i po powrocie do aplikacji. Dla dużej spiżarni trzeba okresowo

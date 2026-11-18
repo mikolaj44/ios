@@ -7,6 +7,11 @@ struct Category: Identifiable, Hashable, Codable {
     let isCustom: Bool
     var shelfLifeDays: Int?
 
+    func estimatedExpirationDate(from date: Date = Date(), calendar: Calendar = .current) -> Date? {
+        guard let days = shelfLifeDays, days > 0 else { return nil }
+        return calendar.date(byAdding: .day, value: days, to: calendar.startOfDay(for: date))
+    }
+
     // Keep persisted IDs and names; normalize only the presentation of built-in icons.
     var displayIconName: String {
         if isCustom { return "star.fill" }

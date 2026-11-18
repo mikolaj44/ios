@@ -47,7 +47,7 @@ private struct ScannerView: View {
         code = clean; loading = true
         defer { loading = false }
         do {
-            let url = URL(string: "https://world.openfoodfacts.org/api/v2/product/\(clean)?fields=product_name,product_name_pl,categories_tags")!
+            let url = URL(string: "https://world.openfoodfacts.org/api/v2/product/\(clean)?fields=product_name,product_name_pl,categories_tags,image_front_url,image_url")!
             var request = URLRequest(url: url); request.timeoutInterval = 15
             request.setValue("FoodGuard-iOS/1.0 (student project)", forHTTPHeaderField: "User-Agent")
             let (data, response) = try await URLSession.shared.data(for: request)
@@ -57,6 +57,9 @@ private struct ScannerView: View {
             let result = try JSONDecoder().decode(LookupResponse.self, from: data)
             let name = [result.product?.product_name_pl, result.product?.product_name].compactMap { $0 }.first { !$0.isEmpty } ?? ""
             var found = makeProduct(name: name)
+            if let image = [result.product?.image_front_url, result.product?.image_url].compactMap({ $0 }).first(where: { URL(string: $0)?.scheme == "https" }) {
+                found.imageName = image
+            }
             let tags = result.product?.categories_tags ?? []
             let mapping = [("dairies", "Nabiał"), ("meats", "Mięso"), ("vegetables", "Warzywa"), ("fruits", "Owoce"), ("beverages", "Napoje"), ("breads", "Pieczywo"), ("frozen", "Mrożone"), ("sweets", "Słodycze")]
             if let mapped = mapping.first(where: { key, _ in tags.contains { $0.contains(key) } }),
@@ -66,7 +69,13 @@ private struct ScannerView: View {
     }
     private struct LookupResponse: Decodable {
         let product: Info?
-        struct Info: Decodable { let product_name: String?; let product_name_pl: String?; let categories_tags: [String]? }
+        struct Info: Decodable {
+            let product_name: String?
+            let product_name_pl: String?
+            let categories_tags: [String]?
+            let image_front_url: String?
+            let image_url: String?
+        }
     }
 }
 
@@ -204,12 +213,10 @@ struct ContentView: View {
                 ProductList(home: false, reset: productsReset, showAll: {})
             }
             } else {
-                NavigationView { StatisticsView()
-                    .toolbar { Menu {
-                        Button("Powiadomienia") { reminders = true }
-                        Button("Kategorie") { categorySettings = true }
-                        Button("Dodaj produkt") { newProduct = blankProduct() }
-                    } label: { Label("Ustawienia", systemImage: "gearshape") } }
+                NavigationView { StatisticsView(
+                    showReminders: { reminders = true },
+                    showCategories: { categorySettings = true },
+                    addProduct: { newProduct = blankProduct() })
                 }
             }
         }
@@ -316,7 +323,6 @@ struct ContentView: View {
         }.buttonStyle(.plain)
     }
 }
-
 private enum MoreDestination: String, Identifiable {
     case tutorial, information
     var id: String { rawValue }
@@ -625,10 +631,8 @@ private struct ProductRow: View {
     let product: Product
     var body: some View {
         HStack(spacing: 12) {
-            Group {
-                if UIImage(named: product.imageName) != nil { Image(product.imageName).resizable().scaledToFit() }
-                else { Image(systemName: "shippingbox").resizable().scaledToFit().padding(8) }
-            }.frame(width: 60, height: 60).clipShape(RoundedRectangle(cornerRadius: 10)).foregroundColor(AppTheme.green)
+            ProductArtwork(imageName: product.imageName)
+                .frame(width: 60, height: 60).clipShape(RoundedRectangle(cornerRadius: 10))
             VStack(alignment: .leading, spacing: 4) {
                 Text(product.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
                 Text(product.category.name).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
@@ -716,55 +720,5 @@ private struct TutorialView: View {
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemFailedToPlayToEndTime)) { event in
             if let item = event.object as? AVPlayerItem, item === player.currentItem { failed = true }
         }
-    }
-}
-
-private struct StatisticsView: View {
-    @EnvironmentObject private var store: PersistentStore<Product>
-    private func count(_ status: ProductStatus) -> Int { store.items.filter { $0.status == status }.reduce(0) { $0 + $1.quantity } }
-    var body: some View {
-        List {
-            Section("Produkty łącznie: \(store.items.reduce(0) { $0 + $1.quantity }) szt.") {
-                HStack {
-                    let total = max(store.items.reduce(0) { $0 + $1.quantity }, 1)
-                    ZStack {
-                        Circle().stroke(Color.gray.opacity(0.25), lineWidth: 16)
-                        Circle().trim(from: 0, to: CGFloat(count(.consumed) + count(.discarded)) / CGFloat(total)).stroke(Color.orange, lineWidth: 16).rotationEffect(.degrees(-90))
-                        Circle().trim(from: 0, to: CGFloat(count(.consumed)) / CGFloat(total)).stroke(AppTheme.green, lineWidth: 16).rotationEffect(.degrees(-90))
-                        Text("\(store.items.reduce(0) { $0 + $1.quantity })").font(.title.bold())
-                    }.frame(width: 120, height: 120).padding()
-                    Text("Zużyte, wyrzucone i aktywne produkty").font(.caption).foregroundColor(.secondary)
-                }.accessibilityElement(children: .ignore).accessibilityLabel("Łącznie \(store.items.reduce(0) { $0 + $1.quantity }) produktów")
-                ForEach(ProductStatus.allCases, id: \.self) { status in
-                    let total = store.items.reduce(0) { $0 + $1.quantity }
-                    LabeledContentCompat(title: status.title, value: "\(count(status)) szt. (\(total == 0 ? 0 : Int(Double(count(status)) / Double(total) * 100))%)")
-                }
-            }
-            Section("Twoje postępy — ostatnie 4 tygodnie") {
-                ForEach((0..<4).reversed(), id: \.self) { offset in
-                    let end = Calendar.current.date(byAdding: .day, value: -7 * offset + 1, to: Calendar.current.startOfDay(for: Date()))!
-                    let start = Calendar.current.date(byAdding: .day, value: -7, to: end)!
-                    let items = store.items.filter { $0.statusChangedAt.map { $0 >= start && $0 < end } ?? false }
-                    VStack(alignment: .leading) {
-                        Text(start, style: .date).font(.caption)
-                        ForEach([ProductStatus.consumed, .discarded], id: \.self) { status in
-                            let value = items.filter { $0.status == status }.reduce(0) { $0 + $1.quantity }
-                            HStack { Text(status.title); ProgressView(value: Double(value), total: Double(max(store.items.reduce(0) { $0 + $1.quantity }, 1))).tint(status == .consumed ? AppTheme.green : .orange); Text("\(value)") }
-                        }
-                    }
-                }
-            }
-            Section("W tym tygodniu") {
-                let start = Calendar.current.dateInterval(of: .weekOfYear, for: Date())?.start ?? Date()
-                let consumed = store.items.filter { $0.status == .consumed && ($0.statusChangedAt ?? .distantPast) >= start }.reduce(0) { $0 + $1.quantity }
-                Text("Zużyte produkty: \(consumed) szt.").foregroundColor(AppTheme.green)
-                let current = store.items.filter { $0.status == .discarded && ($0.statusChangedAt ?? .distantPast) >= start }.reduce(0) { $0 + $1.quantity }
-                let previousStart = Calendar.current.date(byAdding: .day, value: -7, to: start)!
-                let previous = store.items.filter { $0.status == .discarded && ($0.statusChangedAt ?? .distantPast) >= previousStart && ($0.statusChangedAt ?? .distantPast) < start }.reduce(0) { $0 + $1.quantity }
-                if previous > 0 && current < previous {
-                    Text("Wyrzucono o \(Int((1 - Double(current) / Double(previous)) * 100))% mniej niż w poprzednim tygodniu.")
-                }
-            }
-        }.navigationTitle("Statystyki")
     }
 }

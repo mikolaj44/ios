@@ -73,4 +73,48 @@ class FoodGuardTests: XCTestCase {
         }
     }
 
+    func testCategoryEstimateStartsAtTodayAndUsesCalendarDays() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Warsaw")!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 3, day: 28, hour: 23))!
+        let expected = calendar.date(from: DateComponents(year: 2026, month: 3, day: 30))!
+        let category = Category(name: "Test", iconName: "star", shelfLifeDays: 2)
+        XCTAssertEqual(category.estimatedExpirationDate(from: now, calendar: calendar), expected)
+        XCTAssertNil(Category(name: "Bez okresu", iconName: "star").estimatedExpirationDate(from: now, calendar: calendar))
+    }
+
+    func testStatisticsPeriodBoundariesAndQuantities() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        calendar.firstWeekday = 2
+        calendar.minimumDaysInFirstWeek = 4
+        let now = calendar.date(from: DateComponents(year: 2026, month: 11, day: 18, hour: 12))!
+        let current = calendar.dateInterval(of: .weekOfYear, for: now)!.start
+        let start = calendar.date(byAdding: .weekOfYear, value: -3, to: current)!
+        let earlier = calendar.date(byAdding: .day, value: -1, to: start)!
+        let category = Category(name: "Test", iconName: "star")
+        let products = [
+            Product(name: "Aktywny", quantity: 1, category: category),
+            Product(name: "Zużyty", quantity: 3, category: category, status: .consumed, statusChangedAt: current),
+            Product(name: "Wyrzucony", quantity: 2, category: category, status: .discarded, statusChangedAt: start),
+            Product(name: "Poprzedni okres", quantity: 4, category: category, status: .discarded, statusChangedAt: earlier)
+        ]
+        let stats = StatisticsSnapshot(products: products, weeks: 4, now: now, calendar: calendar)
+        XCTAssertEqual(stats.total, 6)
+        XCTAssertEqual(stats.buckets.count, 4)
+        XCTAssertEqual(stats.buckets[0].discarded, 2)
+        XCTAssertEqual(stats.buckets[3].consumed, 3)
+        XCTAssertEqual(stats.consumedThisWeek, 3)
+        XCTAssertEqual(stats.improvement, 50)
+        let empty = StatisticsSnapshot(products: [], weeks: 4, now: now, calendar: calendar)
+        XCTAssertEqual(empty.total, 0)
+        XCTAssertNil(empty.improvement)
+    }
+
+    func testRemoteImageReferenceSurvivesSaving() throws {
+        let product = Product(name: "Skanowany", category: Category(name: "Test", iconName: "star"), imageName: "https://images.openfoodfacts.org/test.jpg")
+        let decoded = try JSONDecoder().decode(Product.self, from: JSONEncoder().encode(product))
+        XCTAssertEqual(decoded.imageName, product.imageName)
+    }
+
 }

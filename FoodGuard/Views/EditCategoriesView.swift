@@ -28,10 +28,8 @@ struct CategoryList: View {
                                     if selection.id == category.id { Image(systemName: "checkmark").font(.system(size: 20)).foregroundColor(.primary) }
                                 }.frame(minHeight: 48).contentShape(Rectangle())
                             }.buttonStyle(.plain)
-                            Button { configuring = category } label: {
-                                Image(systemName: "line.3.horizontal").font(.system(size: 13))
-                                    .foregroundColor(Color(uiColor: .tertiaryLabel)).frame(width: 32, height: 44)
-                            }.buttonStyle(.plain).accessibilityLabel("Ustawienia kategorii \(category.name)")
+                            .contextMenu { Button("Zmień przewidywany okres ważności") { configuring = category } }
+                            .accessibilityHint("Przytrzymaj, aby zmienić przewidywany okres ważności")
                         }
                         if category.id != store.items.last?.id { Divider().padding(.leading, 34) }
                     }
@@ -59,6 +57,7 @@ private struct CustomCategorySheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
     @State private var error = ""
+    @State private var shelfLifeDays = 1
     let save: (Category) -> Void
     private var cleanName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
     var body: some View {
@@ -80,6 +79,14 @@ private struct CustomCategorySheet: View {
                 .padding(.horizontal, 16).frame(height: 56)
                 .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 18))
                 .padding(.horizontal, 16)
+            Stepper(value: $shelfLifeDays, in: 1...3650) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Przewidywany okres ważności").font(.subheadline)
+                    Text("\(shelfLifeDays) dni").font(.subheadline).foregroundColor(.secondary)
+                }
+            }
+            .padding(16).background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 18))
+            .padding(.horizontal, 16)
             if !error.isEmpty { Text(error).font(.caption).foregroundColor(.red) }
             Spacer(minLength: 0)
         }
@@ -91,14 +98,14 @@ private struct CustomCategorySheet: View {
         guard !store.items.contains(where: { $0.name.compare(cleanName, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame }) else {
             error = "Ta kategoria już istnieje."; return
         }
-        save(Category(name: cleanName, iconName: "star.fill", isCustom: true)); dismiss()
+        save(Category(name: cleanName, iconName: "star.fill", isCustom: true, shelfLifeDays: shelfLifeDays)); dismiss()
     }
 }
 
 private struct CompactCategoryPresentation: ViewModifier {
     @ViewBuilder func body(content: Content) -> some View {
         if #available(iOS 16.0, *) {
-            content.presentationDetents([.height(220)]).presentationDragIndicator(.visible)
+            content.presentationDetents([.height(320)]).presentationDragIndicator(.visible)
         } else { content }
     }
 }

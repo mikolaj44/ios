@@ -5,11 +5,14 @@ struct EditProductView: View {
     @EnvironmentObject private var categories: PersistentStore<Category>
     @Environment(\.dismiss) private var dismiss
     @State private var draft: Product
+    @State private var initialized = false
+    @State private var appliedCategory: Category
     let isEdit: Bool
     let onClose: (() -> Void)?
 
     init(product: Product, isEdit: Bool = true, onClose: (() -> Void)? = nil) {
         _draft = State(initialValue: product); self.isEdit = isEdit; self.onClose = onClose
+        _appliedCategory = State(initialValue: product.category)
     }
 
     var body: some View {
@@ -68,12 +71,11 @@ struct EditProductView: View {
                         }.buttonStyle(.plain)
                     }.padding(.horizontal, 16)
                     .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 13))
-                    if let days = categories.items.first(where: { $0.id == draft.category.id })?.shelfLifeDays,
-                       let estimate = Calendar.current.date(byAdding: .day, value: days, to: draft.createdAt) {
+                    if let estimate = currentCategory.estimatedExpirationDate() {
                         Button { draft.expirationDate = estimate } label: {
                             Text("Zastosuj szacunek: \(estimate.formatted(date: .numeric, time: .omitted))")
                         }.font(.footnote)
-                        Text("Szacunek z Twojego ustawienia kategorii. Sprawdź datę na opakowaniu.")
+                        Text("Szacunek od dzisiaj według okresu kategorii. Zmiana kategorii ustawia tę datę automatycznie. Sprawdź opakowanie.")
                             .font(.caption).foregroundColor(.secondary)
                     }
                 }
@@ -94,6 +96,25 @@ struct EditProductView: View {
         .background(AppTheme.background.ignoresSafeArea())
         .navigationBarHidden(true)
         .environment(\.locale, Locale(identifier: "pl_PL"))
+        .onChange(of: draft.category) { category in
+            applyCategory(category)
+        }
+        .onAppear {
+            if initialized {
+                if appliedCategory != draft.category { applyCategory(draft.category) }
+                return
+            }
+            initialized = true
+            if !isEdit, let estimate = currentCategory.estimatedExpirationDate() { draft.expirationDate = estimate }
+        }
+    }
+
+    private var currentCategory: Category {
+        categories.items.first(where: { $0.id == draft.category.id }) ?? draft.category
+    }
+    private func applyCategory(_ category: Category) {
+        appliedCategory = category
+        if let estimate = category.estimatedExpirationDate() { draft.expirationDate = estimate }
     }
 
     private func sectionTitle(_ title: String) -> some View {
