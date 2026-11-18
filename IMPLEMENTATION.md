@@ -2,8 +2,11 @@
 
 Implementacja używa standardowych kontrolek SwiftUI zgodnych z iOS 15.2.
 Zakładki: Start, Produkty, Statystyki, Więcej. Skaner i ręczne dodawanie są
-dostępne z paska narzędzi. Więcej otwiera menu „Jak używać?” i „Informacje”.
-Kategorie i powiadomienia są dostępne w menu Ustawienia na ekranie Start.
+dostępne przez przycisk aparatu (w skanerze jest opcja dodania ręcznego).
+Więcej otwiera menu „Jak używać?” i „Informacje”. Kategorie, powiadomienia
+i bezpośrednie dodawanie są dostępne także w menu ustawień w Statystykach.
+Dzwonek na ekranie Start otwiera aktywne produkty posortowane terminem,
+bez filtrów. Karty po dotknięciu odsuwają się, odsłaniając Zużyj/Edytuj/Wyrzuć.
 „Jak używać?” odtwarza przykładowy strumień Apple w natywnym odtwarzaczu;
 docelowy film instruktażowy można podmienić w TutorialView.
 
@@ -16,8 +19,10 @@ docelowy film instruktażowy można podmienić w TutorialView.
 3. W formularzu wybierz Kategoria, dodaj własną. Sprawdź odrzucenie pustej
    nazwy oraz duplikatu z inną wielkością liter. Wróć i zapisz produkt.
 4. Sprawdź wyszukiwanie, filtr kategorii, sortowanie datą i nazwą oraz Historia.
-5. Przesuń produkt i wybierz Zużyj / Wyrzuć; cofnij zmianę. W szczegółach
-   oznacz część ilości. Historia i statystyki powinny odzwierciedlać ilości.
+5. Dotknij karty produktu i sprawdź animowane wysunięcie trzech akcji.
+   Zużyj/Wyrzuć dla ilości większej niż 1 pozwala wybrać ilość.
+   Cofnij operację i sprawdź sumę ilości w historii i statystykach.
+   Edytuj otwiera formularz bez ekranu informacji o produkcie.
 6. W historii przywróć produkt; sprawdź listę aktywną i zmianę statystyk.
 7. Otwórz skaner na fizycznym urządzeniu. Sprawdź zgodę i odmowę dostępu do
    kamery, znany EAN, nieznany EAN, błędny kod oraz brak sieci. Każdy przypadek
@@ -26,6 +31,9 @@ docelowy film instruktażowy można podmienić w TutorialView.
    w przyszłości otrzymuje przypomnienie dzień wcześniej i w dniu terminu
    o 9:00. Zużycie/wyrzucenie usuwa przypomnienia. Wyłączenie opcji usuwa plan.
 9. Sprawdź mały iPhone, iPada, obrót, tryb ciemny oraz duży rozmiar tekstu.
+10. Wybierz kategorię o bardzo długiej nazwie. Przyciski Sortuj i Kategoria
+    muszą zachować szerokość, nazwę skrócić wielokropkiem, a chevron pozostawić
+    widoczny. Dzwonek ma wyczyścić kategorię, wyszukiwanie i wybrany sort.
 
 ## Dane i ograniczenia
 

@@ -181,7 +181,7 @@ struct ContentView: View {
     @State private var reminders = false
     @State private var clock = Date()
     @State private var storageAlert = false
-    @State private var previousTab = 0
+    @State private var productsReset = UUID()
     @State private var moreMenu = false
     @State private var moreDestination: MoreDestination?
     @State private var categorySettings = false
@@ -189,40 +189,45 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     private let timer = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
     var body: some View {
-        TabView(selection: $tab) {
+        Group {
+            if tab == 0 {
             NavigationView {
-                ProductList(home: true, showAll: { tab = 1 })
-                    .toolbar {
-                        ToolbarItem(placement: .navigationBarLeading) {
-                            Menu {
-                                Button("Powiadomienia") { reminders = true }
-                                Button("Kategorie") { categorySettings = true }
-                            } label: { Label("Ustawienia", systemImage: "gearshape") }
-                        }
-                        ToolbarItemGroup(placement: .navigationBarTrailing) {
-                            Button { scanner = true } label: { Label("Skanuj", systemImage: "barcode.viewfinder") }
-                            Button { newProduct = blankProduct() } label: { Label("Dodaj", systemImage: "plus") }
-                        }
-                    }
-            }.tabItem { Label("Start", systemImage: "house") }.tag(0)
+                ProductList(home: true, reset: productsReset, showAll: openProducts)
+            }
+            } else if tab == 1 {
             NavigationView {
-                ProductList(home: false, showAll: {})
-                    .toolbar { ToolbarItemGroup(placement: .navigationBarTrailing) {
-                        Button { scanner = true } label: { Label("Skanuj", systemImage: "barcode.viewfinder") }
-                        Button { newProduct = blankProduct() } label: { Label("Dodaj", systemImage: "plus") }
-                    } }
-            }.tabItem { Label("Produkty", systemImage: "list.bullet") }.tag(1)
-            NavigationView { StatisticsView() }.tabItem { Label("Statystyki", systemImage: "chart.bar") }.tag(2)
-            Color.clear.tabItem { Label("Więcej", systemImage: "ellipsis") }.tag(3)
+                ProductList(home: false, reset: productsReset, showAll: {})
+            }
+            } else {
+                NavigationView { StatisticsView()
+                    .toolbar { Menu {
+                        Button("Powiadomienia") { reminders = true }
+                        Button("Kategorie") { categorySettings = true }
+                        Button("Dodaj produkt") { newProduct = blankProduct() }
+                    } label: { Label("Ustawienia", systemImage: "gearshape") } }
+                }
+            }
         }
         .navigationViewStyle(.stack).tint(AppTheme.green)
-        .onChange(of: tab) { selection in
-            if selection == 3 {
-                tab = previousTab
-                moreMenu.toggle()
-            } else {
-                previousTab = selection
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            HStack(spacing: 8) {
+                HStack(spacing: 0) {
+                    tabButton("Start", icon: "house", index: 0)
+                    tabButton("Produkty", icon: "list.bullet", index: 1)
+                    tabButton("Statystyki", icon: "chart.bar", index: 2)
+                    tabButton("Więcej", icon: "ellipsis", index: 3)
+                }
+                .padding(4)
+                .background(.regularMaterial, in: Capsule())
+                Button { moreMenu = false; scanner = true } label: {
+                    Image(systemName: "camera").font(.system(size: 25))
+                        .frame(width: 60, height: 56)
+                        .background(.regularMaterial, in: Capsule())
+                }.accessibilityLabel("Skanuj produkt")
             }
+            .foregroundColor(.primary)
+            .padding(.horizontal, 20).padding(.vertical, 6)
+            .background(Color(uiColor: .systemBackground).opacity(0.95))
         }
         .overlay(alignment: .bottomTrailing) {
             if moreMenu {
@@ -277,6 +282,21 @@ struct ContentView: View {
     private func blankProduct() -> Product {
         Product(name: "", category: categories.items.first ?? Category(name: "Inne", iconName: "shippingbox"))
     }
+    private func openProducts() { productsReset = UUID(); moreMenu = false; tab = 1 }
+    private func tabButton(_ title: String, icon: String, index: Int) -> some View {
+        Button {
+            if index == 3 { moreMenu.toggle() }
+            else { moreMenu = false; tab = index }
+        } label: {
+            VStack(spacing: 3) {
+                Image(systemName: icon).font(.system(size: 23))
+                Text(title).font(.system(size: 9, weight: .medium)).lineLimit(1)
+            }
+            .foregroundColor(tab == index && index != 3 ? AppTheme.green : .primary)
+            .frame(maxWidth: .infinity).frame(height: 46)
+            .background(tab == index ? Color.primary.opacity(0.06) : Color.clear, in: Capsule())
+        }.buttonStyle(.plain)
+    }
     private func moreButton(_ title: String, destination: MoreDestination) -> some View {
         Button {
             moreMenu = false
@@ -300,12 +320,17 @@ private struct ProductList: View {
     @EnvironmentObject private var store: PersistentStore<Product>
     @EnvironmentObject private var categories: PersistentStore<Category>
     let home: Bool
+    let reset: UUID
     let showAll: () -> Void
     @State private var history = false
     @State private var query = ""
     @State private var categoryID: UUID?
     @State private var sort = 0
     @State private var undo: Product?
+    @State private var expandedID: UUID?
+    @State private var editing: Product?
+    @State private var quantityOperation: QuantityOperation?
+    @State private var undoCreatedID: UUID?
     private var visible: [Product] {
         store.items.filter {
             (home || !history ? $0.status == .active : $0.status != .active) &&
@@ -318,54 +343,227 @@ private struct ProductList: View {
         }
     }
     var body: some View {
-        List {
+        ScrollView {
+          LazyVStack(alignment: .leading, spacing: 16) {
             if home {
-                Section {
-                    let soon = store.items.filter { $0.status == .active && (0...3).contains($0.daysLeft) }.count
-                    Label("Do zużycia w ciągu 3 dni: \(soon)", systemImage: "leaf.fill").foregroundColor(AppTheme.green)
-                    let expired = store.items.filter { $0.status == .active && $0.daysLeft < 0 }.count
-                    if expired > 0 { Text("Po terminie: \(expired)").foregroundColor(.red) }
-                    Button("Zobacz wszystkie", action: showAll)
-                }
-            } else {
-                Picker("Produkty", selection: $history) { Text("Aktywne").tag(false); Text("Historia").tag(true) }.pickerStyle(.segmented)
-                HStack {
-                    Picker("Sortuj", selection: $sort) {
-                        Text(history ? "Data zakończenia" : "Data ważności").tag(0)
-                        Text("Nazwa").tag(1)
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "leaf.fill")
+                        .font(.system(size: 30)).foregroundColor(AppTheme.green)
+                    VStack(alignment: .leading, spacing: 2) {
+                        (Text("Food").foregroundColor(.primary) + Text("Guard").foregroundColor(AppTheme.green))
+                            .font(.system(size: 30, weight: .bold))
+                        Text("Strażnik świeżości.").font(.system(size: 14)).foregroundColor(.secondary)
                     }
+                    Spacer(minLength: 0)
+                    Button(action: showAll) {
+                        Image(systemName: "bell").font(.system(size: 21))
+                            .frame(width: 44, height: 44)
+                            .background(Color.primary.opacity(0.025), in: Circle())
+                    }.foregroundColor(.primary).accessibilityLabel("Produkty według terminu ważności")
+                }
+                .padding(.top, 14).padding(.bottom, 2)
+                summary
+                HStack {
+                    Text("Najbliżej terminu").font(.system(size: 20, weight: .bold))
+                    Spacer(minLength: 4)
+                    Button(action: showAll) {
+                        HStack(spacing: 6) { Text("Zobacz wszystkie"); Image(systemName: "chevron.right") }
+                            .font(.system(size: 12)).foregroundColor(.secondary)
+                    }
+                }.padding(.horizontal, 4)
+            } else {
+                Text("Moje produkty").font(.system(size: 32, weight: .bold)).padding(.top, 12)
+                Picker("Produkty", selection: $history) { Text("Aktywne").tag(false); Text("Historia").tag(true) }.pickerStyle(.segmented)
+                GeometryReader { geometry in
+                  HStack(spacing: 12) {
+                    Menu {
+                        Button(history ? "Data zakończenia" : "Data ważności") { sort = 0 }
+                        Button("Nazwa") { sort = 1 }
+                    } label: { filterLabel("Sortuj: \(sort == 1 ? "Nazwa" : history ? "Data zakończenia" : "Data ważności")") }
+                    .frame(width: (geometry.size.width - 12) * 0.58)
                     Menu {
                         Button("Wszystkie kategorie") { categoryID = nil }
                         ForEach(categories.items) { category in Button(category.name) { categoryID = category.id } }
-                    } label: { Label(categoryID.flatMap { id in categories.items.first { $0.id == id }?.name } ?? "Kategoria", systemImage: "line.3.horizontal.decrease.circle") }
+                    } label: { filterLabel(categoryID.flatMap { id in categories.items.first { $0.id == id }?.name } ?? "Kategoria") }
+                    .frame(width: (geometry.size.width - 12) * 0.42)
+                  }
                 }
+                .frame(height: 36)
             }
             if visible.isEmpty { Text(history ? "Brak produktów w historii" : "Brak produktów spełniających kryteria").foregroundColor(.secondary) }
-            Section(home ? "Najbliżej terminu" : "Produkty") {
                 ForEach(home ? Array(visible.prefix(5)) : visible) { product in
-                    NavigationLink { ProductDetailView(id: product.id) } label: { ProductRow(product: product) }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            if product.status == .active {
-                                Button("Wyrzuć") { finish(product, as: .discarded) }.tint(.red)
-                                Button("Zużyj") { finish(product, as: .consumed) }.tint(AppTheme.green)
-                            } else { Button("Przywróć") { finish(product, as: .active) }.tint(.blue) }
-                        }
+                    SlidingProductCard(product: product, expanded: expandedID == product.id,
+                        toggle: { withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { expandedID = expandedID == product.id ? nil : product.id } },
+                        consume: { requestFinish(product, as: .consumed) },
+                        edit: { editing = product },
+                        discard: { requestFinish(product, as: .discarded) },
+                        restore: { finish(product, as: .active) })
                 }
-            }
             if let previous = undo {
                 Button("Cofnij ostatnią zmianę") {
+                    if let createdID = undoCreatedID { store.items.removeAll { $0.id == createdID } }
                     if let i = store.items.firstIndex(where: { $0.id == previous.id }) { store.items[i] = previous }; undo = nil
+                    undoCreatedID = nil
                 }
             }
+          }.padding(.horizontal, 20).padding(.bottom, 12)
         }
-        .navigationTitle(home ? "FoodGuard" : "Moje produkty")
-        .searchable(text: $query, prompt: "Szukaj produktu")
+        .background(Color(uiColor: .systemBackground))
+        .navigationBarHidden(home)
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .modifier(ProductSearch(enabled: !home, query: $query))
+        .sheet(item: $editing) { product in NavigationView { EditProductView(product: product) }.navigationViewStyle(.stack) }
+        .sheet(item: $quantityOperation) { operation in
+            QuantityOperationView(operation: operation) { quantity in
+                finish(operation.product, as: operation.status, quantity: quantity)
+            }
+        }
+        .onChange(of: reset) { _ in history = false; sort = 0; query = ""; categoryID = nil; expandedID = nil }
+        .onChange(of: history) { _ in expandedID = nil }
     }
-    private func finish(_ product: Product, as status: ProductStatus) {
+    private var summary: some View {
+        let soon = store.items.filter { $0.status == .active && $0.daysLeft <= 3 }.count
+        return HStack(spacing: 14) {
+            Image(systemName: "archivebox.fill")
+                .font(.system(size: 18)).foregroundColor(.white)
+                .frame(width: 34, height: 34).background(Color(red: 0.20, green: 0.65, blue: 0.19), in: Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Masz \(soon) \(soon == 1 ? "produkt" : (2...4).contains(soon % 10) && !(12...14).contains(soon % 100) ? "produkty" : "produktów")")
+                    .font(.system(size: 13, weight: .semibold))
+                Text("do zużycia w ciągu najbliższych 3 dni.").font(.system(size: 10)).foregroundColor(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(red: 0.94, green: 0.98, blue: 0.95), in: RoundedRectangle(cornerRadius: 14))
+    }
+    private func filterLabel(_ title: String) -> some View {
+        HStack(spacing: 8) {
+            Text(title).font(.system(size: 11)).lineLimit(1).truncationMode(.tail)
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.down").font(.system(size: 14)).fixedSize()
+        }
+        .foregroundColor(.primary).padding(.horizontal, 12).frame(height: 36)
+        .background(Color(uiColor: .secondarySystemBackground).opacity(0.5), in: Capsule())
+        .overlay(Capsule().stroke(Color.primary.opacity(0.06)))
+        .contentShape(Capsule())
+        .accessibilityLabel(title)
+    }
+    private func requestFinish(_ product: Product, as status: ProductStatus) {
+        if product.quantity > 1 { quantityOperation = QuantityOperation(product: product, status: status) }
+        else { finish(product, as: status) }
+    }
+    private func finish(_ product: Product, as status: ProductStatus, quantity: Int? = nil) {
         guard let i = store.items.firstIndex(where: { $0.id == product.id }) else { return }
         undo = product
+        undoCreatedID = nil
+        expandedID = nil
+        if let quantity = quantity, quantity < product.quantity {
+            let completed = Product(name: product.name, quantity: quantity, category: product.category, imageName: product.imageName, expirationDate: product.expirationDate, status: status, createdAt: product.createdAt, statusChangedAt: Date(), barcode: product.barcode)
+            var items = store.items
+            items[i].quantity -= quantity
+            items.append(completed)
+            undoCreatedID = completed.id
+            store.items = items
+            return
+        }
         var changed = product; changed.status = status; changed.statusChangedAt = status == .active ? nil : Date()
         store.items[i] = changed
+    }
+}
+
+private struct QuantityOperation: Identifiable {
+    let product: Product
+    let status: ProductStatus
+    var id: UUID { product.id }
+}
+
+private struct QuantityOperationView: View {
+    @Environment(\.dismiss) private var dismiss
+    let operation: QuantityOperation
+    let confirm: (Int) -> Void
+    @State private var quantity = 1
+    var body: some View {
+        NavigationView {
+            Form {
+                Text(operation.product.name)
+                Stepper("Ilość: \(quantity) szt.", value: $quantity, in: 1...operation.product.quantity)
+                Button("Cała ilość") { quantity = operation.product.quantity }
+                Button(operation.status == .consumed ? "Zużyj" : "Wyrzuć") { confirm(quantity); dismiss() }
+            }
+            .navigationTitle(operation.status == .consumed ? "Zużyj produkt" : "Wyrzuć produkt")
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Anuluj") { dismiss() } } }
+        }.navigationViewStyle(.stack)
+    }
+}
+
+private struct ProductSearch: ViewModifier {
+    let enabled: Bool
+    @Binding var query: String
+    @ViewBuilder func body(content: Content) -> some View {
+        if enabled { content.searchable(text: $query, prompt: "Szukaj produktu") }
+        else { content }
+    }
+}
+
+private struct SlidingProductCard: View {
+    let product: Product
+    let expanded: Bool
+    let toggle: () -> Void
+    let consume: () -> Void
+    let edit: () -> Void
+    let discard: () -> Void
+    let restore: () -> Void
+    var body: some View {
+        GeometryReader { geometry in
+            let actionsWidth = min(218.0, geometry.size.width * 0.66)
+            ZStack(alignment: .trailing) {
+                HStack(spacing: 8) {
+                    if product.status == .active {
+                        action("Zużyj", icon: "fork.knife", color: AppTheme.green, perform: consume)
+                        action("Edytuj", icon: "pencil", color: .blue, perform: edit)
+                        action("Wyrzuć", icon: "trash", color: Color(red: 0.96, green: 0.78, blue: 0.08), perform: discard)
+                    } else {
+                        action("Przywróć", icon: "arrow.uturn.backward", color: AppTheme.green, perform: restore)
+                        action("Edytuj", icon: "pencil", color: .blue, perform: edit)
+                    }
+                }
+                .padding(.horizontal, 10).frame(width: actionsWidth)
+                .opacity(expanded ? 1 : 0)
+                .allowsHitTesting(expanded)
+                .accessibilityHidden(!expanded)
+
+                Button(action: toggle) {
+                    ProductRow(product: product)
+                        .padding(.horizontal, 12)
+                        .frame(width: geometry.size.width, height: 84)
+                        .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 15))
+                }
+                .buttonStyle(.plain)
+                .offset(x: expanded ? -actionsWidth : 0)
+                .accessibilityLabel("\(product.name), \(product.expiryText). \(expanded ? "Ukryj" : "Pokaż") akcje")
+            }
+            .frame(width: geometry.size.width, height: 84)
+            .background(Color(uiColor: .systemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 15))
+            .overlay(RoundedRectangle(cornerRadius: 15).stroke(Color.primary.opacity(0.08)))
+            .shadow(color: .black.opacity(0.14), radius: 1.5, y: 1)
+            .gesture(DragGesture(minimumDistance: 25).onEnded { value in
+                guard abs(value.translation.width) > abs(value.translation.height) else { return }
+                if (value.translation.width < 0 && !expanded) || (value.translation.width > 0 && expanded) { toggle() }
+            })
+        }.frame(height: 84)
+    }
+    private func action(_ title: String, icon: String, color: Color, perform: @escaping () -> Void) -> some View {
+        Button(action: perform) {
+            VStack(spacing: 5) {
+                Image(systemName: icon).font(.system(size: 20))
+                    .foregroundColor(.white).frame(maxWidth: .infinity).frame(height: 36)
+                    .background(color, in: Capsule())
+                Text(title).font(.system(size: 11)).foregroundColor(.secondary).lineLimit(1).minimumScaleFactor(0.8)
+            }.frame(maxWidth: .infinity).frame(minHeight: 60).contentShape(Rectangle())
+        }.buttonStyle(.plain)
     }
 }
 
@@ -376,56 +574,27 @@ private struct ProductRow: View {
             Group {
                 if UIImage(named: product.imageName) != nil { Image(product.imageName).resizable().scaledToFit() }
                 else { Image(systemName: "shippingbox").resizable().scaledToFit().padding(8) }
-            }.frame(width: 48, height: 48).foregroundColor(AppTheme.green)
+            }.frame(width: 60, height: 60).clipShape(RoundedRectangle(cornerRadius: 10)).foregroundColor(AppTheme.green)
             VStack(alignment: .leading, spacing: 4) {
-                Text(product.name).font(.headline)
-                Text("\(product.category.name) · \(product.quantity) szt.").font(.subheadline).foregroundColor(.secondary)
-                if product.status == .active { Text(product.expiryText).font(.caption).foregroundColor(product.statusColor) }
+                Text(product.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                Text(product.category.name).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
+                if product.status == .active {
+                    Label(product.daysLeft <= 0 ? "Koniec terminu!" : product.expiryText, systemImage: "clock")
+                        .font(.system(size: 11, weight: product.daysLeft <= 0 ? .semibold : .regular))
+                        .foregroundColor(product.daysLeft <= 0 ? .white : product.statusColor)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                        .padding(.horizontal, 7).padding(.vertical, 3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(product.daysLeft <= 0 ? Color.red : product.statusColor.opacity(0.10), in: Capsule())
+                }
                 else {
                     Text(product.status.title).font(.caption)
                     if let date = product.statusChangedAt { Text(date, style: .date).font(.caption).foregroundColor(.secondary) }
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundColor(Color(uiColor: .tertiaryLabel))
         }.padding(.vertical, 4)
-    }
-}
-
-private struct ProductDetailView: View {
-    @EnvironmentObject private var store: PersistentStore<Product>
-    let id: UUID
-    @State private var editing = false
-    @State private var amount = 1
-    var body: some View {
-        Group {
-            if let product = store.items.first(where: { $0.id == id }) {
-                List {
-                    ProductRow(product: product)
-                    LabeledContentCompat(title: "Termin ważności", value: product.expirationDate.formatted(date: .numeric, time: .omitted))
-                    if let code = product.barcode { LabeledContentCompat(title: "Kod kreskowy", value: code) }
-                    if product.status == .active {
-                        Stepper("Oznacz ilość: \(min(amount, product.quantity)) szt.", value: $amount, in: 1...max(product.quantity, 1))
-                        Button("Zużyj") { update(.consumed) }
-                        Button("Wyrzuć", role: .destructive) { update(.discarded) }
-                    } else { Button("Przywróć do aktywnych") { update(.active) } }
-                }
-                .toolbar { Button("Edytuj") { editing = true } }
-                .sheet(isPresented: $editing) { NavigationView { EditProductView(product: product) }.navigationViewStyle(.stack) }
-            } else { Text("Produkt nie istnieje") }
-        }.navigationTitle("Informacje o produkcie")
-    }
-    private func update(_ status: ProductStatus) {
-        guard let i = store.items.firstIndex(where: { $0.id == id }) else { return }
-        var product = store.items[i]
-        let changedQuantity = min(amount, product.quantity)
-        if product.status == .active && status != .active && changedQuantity < product.quantity {
-            var items = store.items
-            items[i].quantity -= changedQuantity
-            items.append(Product(name: product.name, quantity: changedQuantity, category: product.category, imageName: product.imageName, expirationDate: product.expirationDate, status: status, createdAt: product.createdAt, statusChangedAt: Date(), barcode: product.barcode))
-            store.items = items
-        } else {
-            product.status = status; product.statusChangedAt = status == .active ? nil : Date(); store.items[i] = product
-        }
-        amount = 1
     }
 }
 
