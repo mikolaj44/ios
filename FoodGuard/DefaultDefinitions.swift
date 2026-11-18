@@ -1,19 +1,16 @@
 import Foundation
 
-// todo: polish diactrics
-
 let defaultCategories = [
-    Category(name: "WcaleNieNabial", iconName: "drop.fill"),
+    Category(name: "Nabiał", iconName: "drop.fill"),
     Category(name: "Warzywa", iconName: "carrot.fill"),
     Category(name: "Mięso", iconName: "fork.knife"),
-    Category(name: "Nabiał", iconName: "cup.and.saucer.fill"),
-    Category(name: "Owoce", iconName: "leaf.filled"),
+    Category(name: "Pieczywo", iconName: "takeoutbag.and.cup.and.straw"),
+    Category(name: "Owoce", iconName: "leaf.fill"),
     Category(name: "Produkty suche", iconName: "bag.fill"),
     Category(name: "Napoje", iconName: "cup.and.saucer"),
-    Category(name: "Mrozone", iconName: "snowflake"),
-    Category(name: "Slodycze", iconName: "birthday.cake.fill"),
-    Category(name: "Smalec", iconName: "star.fill"),
-    Category(name: "CosInnego", iconName: "star.fill")
+    Category(name: "Mrożone", iconName: "snowflake"),
+    Category(name: "Słodycze", iconName: "birthday.cake.fill"),
+    Category(name: "Inne", iconName: "shippingbox")
 ]
 
 let defaultProducts = [
@@ -37,7 +34,7 @@ let defaultProducts = [
     ),
     Product(
         name: "Mleko 2%",
-        category: defaultCategories[3],
+        category: defaultCategories[0],
         imageName: "milk",
         expirationDate: Calendar.current.date(byAdding: .day, value: 2, to: Date()) ?? Date()
     ),

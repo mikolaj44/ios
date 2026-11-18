@@ -3,6 +3,8 @@ import SwiftUI
 import Combine
 
 class PersistentStore<T: Codable & Identifiable>: ObservableObject {
+    @Published private(set) var storageError: String?
+    private var canSave = true
     @Published
     var items: [T] = [] {
         didSet {
@@ -34,11 +36,14 @@ class PersistentStore<T: Codable & Identifiable>: ObservableObject {
     }
     
     func saveToDisk() {
+        guard canSave else { return }
         do {
             let data = try JSONEncoder().encode(items)
             let url = try fileURL()
             try data.write(to: url, options: [.atomic, .completeFileProtection])
+            storageError = nil
         } catch {
+            storageError = "Nie udało się zapisać danych. \(error.localizedDescription)"
             print("Failed to save \(fileName): \(error)")
         }
     }
@@ -58,8 +63,9 @@ class PersistentStore<T: Codable & Identifiable>: ObservableObject {
                 }
             }
         } catch {
-            print("Failed to load \(fileName): \(error). Using defaults.")
-            items = defaultItems
+            canSave = false
+            storageError = "Nie udało się odczytać \(fileName). Oryginalny plik zachowano. \(error.localizedDescription)"
+            items = []
         }
     }
 }
