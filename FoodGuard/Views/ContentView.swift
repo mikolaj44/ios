@@ -5,6 +5,7 @@ import UserNotifications
 import Combine
 
 private struct ScannerView: View {
+    let onDraft: (Product) -> Void
     @EnvironmentObject private var categories: PersistentStore<Category>
     @Environment(\.dismiss) private var dismiss
     @State private var code = ""
@@ -31,8 +32,8 @@ private struct ScannerView: View {
         }
         .padding().navigationTitle("Skaner")
         .toolbar { Button("Zamknij") { dismiss() } }
-        .sheet(item: $product, onDismiss: { dismiss() }) { item in
-            NavigationView { EditProductView(product: item, isEdit: false) }.navigationViewStyle(.stack)
+        .onChange(of: product) { item in
+            if let item = item { onDraft(item); dismiss() }
         }
     }
     private func makeProduct(name: String) -> Product {
@@ -190,7 +191,11 @@ struct ContentView: View {
     private let timer = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
     var body: some View {
         Group {
-            if tab == 0 {
+            if let draft = newProduct {
+                NavigationView {
+                    EditProductView(product: draft, isEdit: false, onClose: { newProduct = nil })
+                }
+            } else if tab == 0 {
             NavigationView {
                 ProductList(home: true, reset: productsReset, showAll: openProducts)
             }
@@ -265,8 +270,9 @@ struct ContentView: View {
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Gotowe") { categorySettings = false } } }
             }.navigationViewStyle(.stack)
         }
-        .sheet(item: $newProduct) { product in NavigationView { EditProductView(product: product, isEdit: false) }.navigationViewStyle(.stack) }
-        .sheet(isPresented: $scanner) { NavigationView { ScannerView() }.navigationViewStyle(.stack) }
+        .sheet(isPresented: $scanner) {
+            NavigationView { ScannerView(onDraft: { newProduct = $0 }) }.navigationViewStyle(.stack)
+        }
         .sheet(isPresented: $reminders) { NavigationView { ReminderView() }.navigationViewStyle(.stack) }
         .onReceive(timer) { clock = $0 }
         .onChange(of: clock) { _ in ReminderScheduler.refresh(products.items) }
@@ -282,11 +288,11 @@ struct ContentView: View {
     private func blankProduct() -> Product {
         Product(name: "", category: categories.items.first ?? Category(name: "Inne", iconName: "shippingbox"))
     }
-    private func openProducts() { productsReset = UUID(); moreMenu = false; tab = 1 }
+    private func openProducts() { newProduct = nil; productsReset = UUID(); moreMenu = false; tab = 1 }
     private func tabButton(_ title: String, icon: String, index: Int) -> some View {
         Button {
             if index == 3 { moreMenu.toggle() }
-            else { moreMenu = false; tab = index }
+            else { moreMenu = false; newProduct = nil; tab = index }
         } label: {
             VStack(spacing: 3) {
                 Image(systemName: icon).font(.system(size: 23))
@@ -331,6 +337,10 @@ private struct ProductList: View {
     @State private var editing: Product?
     @State private var quantityOperation: QuantityOperation?
     @State private var undoCreatedID: UUID?
+    @State private var searchVisible = false
+    @FocusState private var searchFocused: Bool
+    @State private var confirmation: QuantityOperation?
+    @State private var confirming = false
     private var visible: [Product] {
         store.items.filter {
             (home || !history ? $0.status == .active : $0.status != .active) &&
@@ -372,14 +382,39 @@ private struct ProductList: View {
                     }
                 }.padding(.horizontal, 4)
             } else {
-                Text("Moje produkty").font(.system(size: 32, weight: .bold)).padding(.top, 12)
-                Picker("Produkty", selection: $history) { Text("Aktywne").tag(false); Text("Historia").tag(true) }.pickerStyle(.segmented)
+                HStack {
+                    Text("Moje produkty").font(.system(size: 32, weight: .bold))
+                    Spacer(minLength: 4)
+                    Button {
+                        withAnimation { searchVisible.toggle() }
+                        searchFocused = searchVisible
+                        if !searchVisible { query = "" }
+                    } label: {
+                        Image(systemName: "magnifyingglass").font(.system(size: 22))
+                            .frame(width: 44, height: 44)
+                            .background(Color.primary.opacity(0.025), in: Circle())
+                    }.foregroundColor(.primary).accessibilityLabel("Szukaj produktu")
+                }.padding(.top, 12)
+                if searchVisible {
+                    HStack {
+                        Image(systemName: "magnifyingglass").foregroundColor(.secondary)
+                        TextField("Szukaj produktu", text: $query).focused($searchFocused)
+                            .submitLabel(.search).onSubmit { searchFocused = false }
+                            .onAppear { searchFocused = true }
+                        if !query.isEmpty { Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }.accessibilityLabel("Wyczyść wyszukiwanie") }
+                    }.padding(12).background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+                }
+                HStack(spacing: 0) {
+                    historyTab("Aktywne", selected: !history) { history = false }
+                    historyTab("Historia", selected: history) { history = true }
+                }
+                .padding(2).background(Color(uiColor: .systemGray6), in: Capsule())
                 GeometryReader { geometry in
                   HStack(spacing: 12) {
                     Menu {
-                        Button(history ? "Data zakończenia" : "Data ważności") { sort = 0 }
+                        Button(history ? "Data zużycia" : "Data ważności") { sort = 0 }
                         Button("Nazwa") { sort = 1 }
-                    } label: { filterLabel("Sortuj: \(sort == 1 ? "Nazwa" : history ? "Data zakończenia" : "Data ważności")") }
+                    } label: { filterLabel("Sortuj: \(sort == 1 ? "Nazwa" : history ? "Data zużycia" : "Data ważności")") }
                     .frame(width: (geometry.size.width - 12) * 0.58)
                     Menu {
                         Button("Wszystkie kategorie") { categoryID = nil }
@@ -392,14 +427,21 @@ private struct ProductList: View {
             }
             if visible.isEmpty { Text(history ? "Brak produktów w historii" : "Brak produktów spełniających kryteria").foregroundColor(.secondary) }
                 ForEach(home ? Array(visible.prefix(5)) : visible) { product in
+                    if product.status != .active {
+                        ProductRow(product: product)
+                            .padding(.horizontal, 12).frame(height: 84)
+                            .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 15))
+                            .overlay(RoundedRectangle(cornerRadius: 15).stroke(Color.primary.opacity(0.08)))
+                            .shadow(color: .black.opacity(0.14), radius: 1.5, y: 1)
+                    } else {
                     SlidingProductCard(product: product, expanded: expandedID == product.id,
                         toggle: { withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { expandedID = expandedID == product.id ? nil : product.id } },
                         consume: { requestFinish(product, as: .consumed) },
                         edit: { editing = product },
-                        discard: { requestFinish(product, as: .discarded) },
-                        restore: { finish(product, as: .active) })
+                        discard: { requestFinish(product, as: .discarded) })
+                    }
                 }
-            if let previous = undo {
+            if !history, let previous = undo {
                 Button("Cofnij ostatnią zmianę") {
                     if let createdID = undoCreatedID { store.items.removeAll { $0.id == createdID } }
                     if let i = store.items.firstIndex(where: { $0.id == previous.id }) { store.items[i] = previous }; undo = nil
@@ -409,17 +451,32 @@ private struct ProductList: View {
           }.padding(.horizontal, 20).padding(.bottom, 12)
         }
         .background(Color(uiColor: .systemBackground))
-        .navigationBarHidden(home)
+        .navigationBarHidden(true)
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .modifier(ProductSearch(enabled: !home, query: $query))
-        .sheet(item: $editing) { product in NavigationView { EditProductView(product: product) }.navigationViewStyle(.stack) }
+        .alert(confirmation?.status == .discarded ? "Wyrzucenie produktu" : "Zużycie produktu", isPresented: $confirming) {
+            if let operation = confirmation {
+                Button(operation.status == .discarded ? "Wyrzuć" : "Zużyj", role: .destructive) {
+                    if operation.product.quantity > 1 {
+                        quantityOperation = operation
+                    } else { finish(operation.product, as: operation.status) }
+                    confirmation = nil
+                }
+            }
+            Button("Anuluj", role: .cancel) { confirmation = nil }
+        } message: { Text("Czy jesteś pewien?") }
+        .background {
+            NavigationLink(isActive: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } })) {
+                if let product = editing { EditProductView(product: product) }
+            } label: { EmptyView() }
+            .hidden()
+        }
         .sheet(item: $quantityOperation) { operation in
             QuantityOperationView(operation: operation) { quantity in
                 finish(operation.product, as: operation.status, quantity: quantity)
             }
         }
-        .onChange(of: reset) { _ in history = false; sort = 0; query = ""; categoryID = nil; expandedID = nil }
+        .onChange(of: reset) { _ in history = false; sort = 0; query = ""; categoryID = nil; expandedID = nil; searchVisible = false }
         .onChange(of: history) { _ in expandedID = nil }
     }
     private var summary: some View {
@@ -438,6 +495,14 @@ private struct ProductList: View {
         .padding(14).frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(red: 0.94, green: 0.98, blue: 0.95), in: RoundedRectangle(cornerRadius: 14))
     }
+    private func historyTab(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.system(size: 13, weight: selected ? .semibold : .regular))
+                .foregroundColor(selected ? .white : .primary)
+                .frame(maxWidth: .infinity).frame(height: 30)
+                .background(selected ? AppTheme.green : Color.clear, in: Capsule())
+        }.buttonStyle(.plain).accessibilityAddTraits(selected ? [.isSelected] : [])
+    }
     private func filterLabel(_ title: String) -> some View {
         HStack(spacing: 8) {
             Text(title).font(.system(size: 11)).lineLimit(1).truncationMode(.tail)
@@ -451,8 +516,7 @@ private struct ProductList: View {
         .accessibilityLabel(title)
     }
     private func requestFinish(_ product: Product, as status: ProductStatus) {
-        if product.quantity > 1 { quantityOperation = QuantityOperation(product: product, status: status) }
-        else { finish(product, as: status) }
+        confirmation = QuantityOperation(product: product, status: status); confirming = true
     }
     private func finish(_ product: Product, as status: ProductStatus, quantity: Int? = nil) {
         guard let i = store.items.firstIndex(where: { $0.id == product.id }) else { return }
@@ -484,26 +548,22 @@ private struct QuantityOperationView: View {
     let operation: QuantityOperation
     let confirm: (Int) -> Void
     @State private var quantity = 1
+    @State private var confirming = false
     var body: some View {
         NavigationView {
             Form {
                 Text(operation.product.name)
                 Stepper("Ilość: \(quantity) szt.", value: $quantity, in: 1...operation.product.quantity)
                 Button("Cała ilość") { quantity = operation.product.quantity }
-                Button(operation.status == .consumed ? "Zużyj" : "Wyrzuć") { confirm(quantity); dismiss() }
+                Button(operation.status == .consumed ? "Zużyj" : "Wyrzuć") { confirming = true }
             }
             .navigationTitle(operation.status == .consumed ? "Zużyj produkt" : "Wyrzuć produkt")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Anuluj") { dismiss() } } }
+            .alert(operation.status == .consumed ? "Zużycie produktu" : "Wyrzucenie produktu", isPresented: $confirming) {
+                Button(operation.status == .consumed ? "Zużyj" : "Wyrzuć", role: .destructive) { confirm(quantity); dismiss() }
+                Button("Anuluj", role: .cancel) {}
+            } message: { Text("Czy jesteś pewien?") }
         }.navigationViewStyle(.stack)
-    }
-}
-
-private struct ProductSearch: ViewModifier {
-    let enabled: Bool
-    @Binding var query: String
-    @ViewBuilder func body(content: Content) -> some View {
-        if enabled { content.searchable(text: $query, prompt: "Szukaj produktu") }
-        else { content }
     }
 }
 
@@ -514,20 +574,14 @@ private struct SlidingProductCard: View {
     let consume: () -> Void
     let edit: () -> Void
     let discard: () -> Void
-    let restore: () -> Void
     var body: some View {
         GeometryReader { geometry in
             let actionsWidth = min(218.0, geometry.size.width * 0.66)
             ZStack(alignment: .trailing) {
                 HStack(spacing: 8) {
-                    if product.status == .active {
                         action("Zużyj", icon: "fork.knife", color: AppTheme.green, perform: consume)
                         action("Edytuj", icon: "pencil", color: .blue, perform: edit)
                         action("Wyrzuć", icon: "trash", color: Color(red: 0.96, green: 0.78, blue: 0.08), perform: discard)
-                    } else {
-                        action("Przywróć", icon: "arrow.uturn.backward", color: AppTheme.green, perform: restore)
-                        action("Edytuj", icon: "pencil", color: .blue, perform: edit)
-                    }
                 }
                 .padding(.horizontal, 10).frame(width: actionsWidth)
                 .opacity(expanded ? 1 : 0)
@@ -588,14 +642,27 @@ private struct ProductRow: View {
                         .background(product.daysLeft <= 0 ? Color.red : product.statusColor.opacity(0.10), in: Capsule())
                 }
                 else {
-                    Text(product.status.title).font(.caption)
-                    if let date = product.statusChangedAt { Text(date, style: .date).font(.caption).foregroundColor(.secondary) }
+                    Label {
+                        Text("\(product.status == .consumed ? "Zużyto" : "Wyrzucono") \(product.statusChangedAt.map { Self.historyFormatter.string(from: $0) } ?? "—")")
+                    } icon: { Image(systemName: product.status == .consumed ? "fork.knife" : "trash") }
+                    .font(.system(size: 10))
+                    .foregroundColor(product.status == .consumed ? .white : .black)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                    .padding(.horizontal, 7).padding(.vertical, 4)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(product.status == .consumed ? Color(red: 0.05, green: 0.70, blue: 0.35) : Color(red: 0.93, green: 0.73, blue: 0.13), in: Capsule())
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundColor(Color(uiColor: .tertiaryLabel))
+            if product.status == .active {
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundColor(Color(uiColor: .tertiaryLabel))
+            }
         }.padding(.vertical, 4)
     }
+    private static let historyFormatter: DateFormatter = {
+        let formatter = DateFormatter(); formatter.locale = Locale(identifier: "pl_PL")
+        formatter.dateFormat = "H:mm dd.MM.yyyy"; return formatter
+    }()
 }
 
 private struct LabeledContentCompat: View {

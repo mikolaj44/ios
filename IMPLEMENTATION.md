@@ -18,12 +18,17 @@ docelowy film instruktażowy można podmienić w TutorialView.
    aplikację ponownie — produkt i ilość muszą pozostać.
 3. W formularzu wybierz Kategoria, dodaj własną. Sprawdź odrzucenie pustej
    nazwy oraz duplikatu z inną wielkością liter. Wróć i zapisz produkt.
-4. Sprawdź wyszukiwanie, filtr kategorii, sortowanie datą i nazwą oraz Historia.
+4. W Moje produkty dotknij lupy; wpisz nazwę, wyczyść i zamknij pole.
+   Wyszukiwanie ma działać zarówno dla aktywnych produktów, jak i historii.
+   Sprawdź filtr kategorii oraz sortowanie datą i nazwą.
 5. Dotknij karty produktu i sprawdź animowane wysunięcie trzech akcji.
-   Zużyj/Wyrzuć dla ilości większej niż 1 pozwala wybrać ilość.
+   Zużyj/Wyrzuć zawsze pokazuje systemowe potwierdzenie „Czy jesteś pewien?”.
+   Anulowanie nie zmienia danych. Ilość większa niż 1 pozwala wybrać ilość
+   i potwierdzić ją przed zapisem.
    Cofnij operację i sprawdź sumę ilości w historii i statystykach.
    Edytuj otwiera formularz bez ekranu informacji o produkcie.
-6. W historii przywróć produkt; sprawdź listę aktywną i zmianę statystyk.
+6. Historia jest tylko do podglądu: bez rozwijania, edycji, cofania i przywracania.
+   Sprawdź zielone Zużyto i żółte Wyrzucono z godziną i datą operacji.
 7. Otwórz skaner na fizycznym urządzeniu. Sprawdź zgodę i odmowę dostępu do
    kamery, znany EAN, nieznany EAN, błędny kod oraz brak sieci. Każdy przypadek
    pozwala dodać produkt ręcznie. Dane z Open Food Facts należy zweryfikować.
@@ -34,6 +39,10 @@ docelowy film instruktażowy można podmienić w TutorialView.
 10. Wybierz kategorię o bardzo długiej nazwie. Przyciski Sortuj i Kategoria
     muszą zachować szerokość, nazwę skrócić wielokropkiem, a chevron pozostawić
     widoczny. Dzwonek ma wyczyścić kategorię, wyszukiwanie i wybrany sort.
+11. Formularz dodawania i edycji ma kartę produktu, grupowane pola i przycisk
+    zapisu. Przejście do kategorii i powrót nie mogą zgubić zmian formularza.
+    Plus kategorii otwiera panel z X, polem Nazwa i niebieskim zatwierdzeniem.
+    Na iOS 16+ panel ma wysokość 220 pkt; na iOS 15 używa prezentacji systemowej.
 
 ## Dane i ograniczenia
 

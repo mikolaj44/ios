@@ -1,67 +1,105 @@
 import SwiftUI
 
 struct EditCategoriesView: View {
-    @EnvironmentObject private var store: PersistentStore<Category>
     @Binding var selectedCategory: Category
-    var body: some View {
-        CategoryList(selection: $selectedCategory)
-    }
+    var body: some View { CategoryList(selection: $selectedCategory) }
 }
 
 struct CategoryList: View {
     @EnvironmentObject private var store: PersistentStore<Category>
+    @Environment(\.dismiss) private var dismiss
     @Binding var selection: Category
     @State private var adding = false
-    @State private var name = ""
-    @State private var error = ""
     @State private var configuring: Category?
+
     var body: some View {
-        List {
-            Section("Zapisane kategorie") {
-                ForEach(store.items) { category in
-                    HStack {
-                        Button { selection = category } label: {
-                            Label(category.name, systemImage: category.iconName)
-                        }.buttonStyle(.borderless)
-                            Spacer()
-                            if category.id == selection.id { Image(systemName: "checkmark") }
-                        Button { configuring = category } label: { Image(systemName: "slider.horizontal.3").frame(width: 44, height: 44) }
-                            .buttonStyle(.borderless).accessibilityLabel("Okres przechowywania: \(category.name)")
+        ScrollView {
+            VStack(spacing: 22) {
+                FoodGuardEditorHeader(title: "Kategoria", back: { dismiss() }, plus: { adding = true })
+                VStack(spacing: 0) {
+                    ForEach(store.items) { category in
+                        HStack(spacing: 12) {
+                            Button { selection = category } label: {
+                                HStack(spacing: 12) {
+                                    Image(systemName: category.displayIconName)
+                                        .font(.system(size: 18)).foregroundColor(AppTheme.green).frame(width: 22)
+                                    Text(category.name).foregroundColor(.primary).lineLimit(1)
+                                    Spacer(minLength: 4)
+                                    if selection.id == category.id { Image(systemName: "checkmark").font(.system(size: 20)).foregroundColor(.primary) }
+                                }.frame(minHeight: 48).contentShape(Rectangle())
+                            }.buttonStyle(.plain)
+                            Button { configuring = category } label: {
+                                Image(systemName: "line.3.horizontal").font(.system(size: 13))
+                                    .foregroundColor(Color(uiColor: .tertiaryLabel)).frame(width: 32, height: 44)
+                            }.buttonStyle(.plain).accessibilityLabel("Ustawienia kategorii \(category.name)")
+                        }
+                        if category.id != store.items.last?.id { Divider().padding(.leading, 34) }
                     }
                 }
-            }
+                .padding(.horizontal, 14)
+                .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 12))
+            }.padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 24)
         }
-        .navigationTitle("Kategoria")
-        .toolbar { Button { adding = true } label: { Label("Dodaj własną", systemImage: "plus") } }
+        .background(AppTheme.background.ignoresSafeArea()).navigationBarHidden(true)
+        .sheet(isPresented: $adding) {
+            CustomCategorySheet { category in store.items.append(category); selection = category }
+                .modifier(CompactCategoryPresentation())
+        }
         .sheet(item: $configuring) { category in
             CategoryPeriodView(category: category) { updated in
                 if let i = store.items.firstIndex(where: { $0.id == updated.id }) { store.items[i] = updated }
                 if selection.id == updated.id { selection = updated }
             }
         }
-        .sheet(isPresented: $adding) {
-            NavigationView {
-                Form {
-                    TextField("Nazwa kategorii", text: $name)
-                    if !error.isEmpty { Text(error).foregroundColor(.red) }
-                }
-                .navigationTitle("Własna kategoria")
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Anuluj") { adding = false } }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Dodaj") {
-                            let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
-                            guard !store.items.contains(where: { $0.name.compare(clean, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame }) else {
-                                error = "Ta kategoria już istnieje."; return
-                            }
-                            let category = Category(name: clean, iconName: "star.fill", isCustom: true)
-                            store.items.append(category); selection = category
-                            name = ""; error = ""; adding = false
-                        }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    }
-                }
-            }.navigationViewStyle(.stack)
+    }
+}
+
+private struct CustomCategorySheet: View {
+    @EnvironmentObject private var store: PersistentStore<Category>
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var error = ""
+    let save: (Category) -> Void
+    private var cleanName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    var body: some View {
+        VStack(spacing: 22) {
+            HStack {
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark").font(.system(size: 21)).foregroundColor(.primary)
+                        .frame(width: 44, height: 44).background(.regularMaterial, in: Circle())
+                }.accessibilityLabel("Anuluj")
+                Spacer()
+                Text("Własna kategoria").font(.system(size: 16, weight: .semibold))
+                Spacer()
+                Button(action: add) {
+                    Image(systemName: "checkmark").font(.system(size: 22, weight: .medium)).foregroundColor(.white)
+                        .frame(width: 44, height: 44).background(Color.blue, in: Circle())
+                }.disabled(cleanName.isEmpty).opacity(cleanName.isEmpty ? 0.5 : 1).accessibilityLabel("Dodaj kategorię")
+            }
+            TextField("Nazwa", text: $name).submitLabel(.done).onSubmit { if !cleanName.isEmpty { add() } }
+                .padding(.horizontal, 16).frame(height: 56)
+                .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 18))
+                .padding(.horizontal, 16)
+            if !error.isEmpty { Text(error).font(.caption).foregroundColor(.red) }
+            Spacer(minLength: 0)
         }
+        .padding(.horizontal, 16).padding(.top, 18)
+        .background(.regularMaterial)
+    }
+    private func add() {
+        guard !cleanName.isEmpty else { return }
+        guard !store.items.contains(where: { $0.name.compare(cleanName, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame }) else {
+            error = "Ta kategoria już istnieje."; return
+        }
+        save(Category(name: cleanName, iconName: "star.fill", isCustom: true)); dismiss()
+    }
+}
+
+private struct CompactCategoryPresentation: ViewModifier {
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(iOS 16.0, *) {
+            content.presentationDetents([.height(220)]).presentationDragIndicator(.visible)
+        } else { content }
     }
 }
 
