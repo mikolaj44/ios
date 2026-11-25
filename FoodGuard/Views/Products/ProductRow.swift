@@ -7,7 +7,8 @@ struct ProductRow: View {
             ProductArtwork(imageName: product.imageName)
                 .frame(width: 60, height: 60).clipShape(RoundedRectangle(cornerRadius: 10))
             VStack(alignment: .leading, spacing: 4) {
-                Text(product.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                Text(product.quantity > 1 ? "\(product.name) x\(product.quantity)" : product.name)
+                    .font(.system(size: 13, weight: .medium)).lineLimit(1)
                 Text(product.category.name).font(.system(size: 12)).foregroundColor(.secondary).lineLimit(1)
                 if product.status == .active {
                     Label(product.daysLeft <= 0 ? "Koniec terminu!" : product.expiryText, systemImage: "clock")

@@ -117,4 +117,17 @@ class FoodGuardTests: XCTestCase {
         XCTAssertEqual(decoded.imageName, product.imageName)
     }
 
+    func testQuantityInputAcceptsOnlyWholeNumbersWithinAvailableStock() {
+        let product = Product(name: "Mleko", quantity: 6, category: Category(name: "Nabiał", iconName: "drop"))
+        for status in [ProductStatus.consumed, .discarded] {
+            let operation = QuantityOperation(product: product, status: status)
+            XCTAssertEqual(operation.quantity(from: "1"), 1)
+            XCTAssertEqual(operation.quantity(from: "3"), 3)
+            XCTAssertEqual(operation.quantity(from: "6"), 6)
+            for input in ["", "0", "7", "-1", "+1", "1.5", "1,5", "abc", " 2 ", "٢", String(repeating: "9", count: 30)] {
+                XCTAssertNil(operation.quantity(from: input), "Should reject: \(input)")
+            }
+        }
+    }
+
 }

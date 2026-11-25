@@ -17,6 +17,10 @@ struct ProductListView: View {
     @State private var searchVisible = false
     @State private var confirmation: QuantityOperation?
     @State private var confirming = false
+    @State private var confirmationQuantity = "1"
+    private var requestedQuantity: Int? {
+        confirmation?.quantity(from: confirmationQuantity)
+    }
     private var visible: [Product] {
         store.items.filter {
             (home || !history ? $0.status == .active : $0.status != .active) &&
@@ -68,15 +72,31 @@ struct ProductListView: View {
         .navigationBarTitleDisplayMode(.inline)
         .alert(confirmation?.status == .discarded ? "Wyrzucenie produktu" : "Zużycie produktu", isPresented: $confirming) {
             if let operation = confirmation {
+                if #available(iOS 16.0, *) {
+                    TextField("Liczba sztuk", text: $confirmationQuantity)
+                        .keyboardType(.numberPad)
+                }
                 Button(operation.status == .discarded ? "Wyrzuć" : "Zużyj", role: .destructive) {
-                    if operation.product.quantity > 1 {
+                    if #available(iOS 16.0, *) {
+                        guard let quantity = requestedQuantity else { return }
+                        finish(operation.product, as: operation.status, quantity: quantity)
+                    } else if operation.product.quantity > 1 {
                         quantityOperation = operation
                     } else { finish(operation.product, as: operation.status) }
                     confirmation = nil
                 }
+                .disabled(requestedQuantity == nil)
             }
             Button("Anuluj", role: .cancel) { confirmation = nil }
-        } message: { Text("Czy jesteś pewien?") }
+        } message: {
+            if let operation = confirmation {
+                if #available(iOS 16.0, *) {
+                    Text("\(operation.product.name)\nWpisz liczbę sztuk od 1 do \(operation.product.quantity).")
+                } else {
+                    Text("Czy jesteś pewien?")
+                }
+            }
+        }
         .background {
             NavigationLink(isActive: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } })) {
                 if let product = editing { EditProductView(product: product) }
@@ -92,10 +112,15 @@ struct ProductListView: View {
         .onChange(of: history) { _ in expandedID = nil }
     }
     private func requestFinish(_ product: Product, as status: ProductStatus) {
-        confirmation = QuantityOperation(product: product, status: status); confirming = true
+        confirmationQuantity = "1"
+        confirmation = QuantityOperation(product: product, status: status)
+        confirming = true
     }
     private func finish(_ product: Product, as status: ProductStatus, quantity: Int? = nil) {
-        guard let i = store.items.firstIndex(where: { $0.id == product.id }) else { return }
+        guard let i = store.items.firstIndex(where: { $0.id == product.id }),
+              store.items[i].status == .active,
+              (quantity ?? product.quantity) >= 1,
+              (quantity ?? product.quantity) <= store.items[i].quantity else { return }
         undo = product
         undoCreatedID = nil
         expandedID = nil
