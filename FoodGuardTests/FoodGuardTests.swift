@@ -117,16 +117,26 @@ class FoodGuardTests: XCTestCase {
         XCTAssertEqual(decoded.imageName, product.imageName)
     }
 
-    func testQuantityInputAcceptsOnlyWholeNumbersWithinAvailableStock() {
+    func testQuantityInputAcceptsOnlyValuesWithinAvailableStock() {
         let product = Product(name: "Mleko", quantity: 6, category: Category(name: "Nabiał", iconName: "drop"))
         for status in [ProductStatus.consumed, .discarded] {
             let operation = QuantityOperation(product: product, status: status)
-            XCTAssertEqual(operation.quantity(from: "1"), 1)
-            XCTAssertEqual(operation.quantity(from: "3"), 3)
-            XCTAssertEqual(operation.quantity(from: "6"), 6)
-            for input in ["", "0", "7", "-1", "+1", "1.5", "1,5", "abc", " 2 ", "٢", String(repeating: "9", count: 30)] {
-                XCTAssertNil(operation.quantity(from: input), "Should reject: \(input)")
+            XCTAssertEqual(operation.validatedQuantity(1), 1)
+            XCTAssertEqual(operation.validatedQuantity(3), 3)
+            XCTAssertEqual(operation.validatedQuantity(6), 6)
+            let invalidInputs: [Int?] = [nil, 0, 7, -1, Int.max]
+            for input in invalidInputs {
+                XCTAssertNil(operation.validatedQuantity(input), "Should reject: \(String(describing: input))")
             }
+        }
+    }
+
+    func testSingleItemOperationAcceptsOnlyOne() {
+        let product = Product(name: "Mleko", quantity: 1, category: Category(name: "Nabiał", iconName: "drop"))
+        for status in [ProductStatus.consumed, .discarded] {
+            let operation = QuantityOperation(product: product, status: status)
+            XCTAssertEqual(operation.validatedQuantity(1), 1)
+            XCTAssertNil(operation.validatedQuantity(2))
         }
     }
 

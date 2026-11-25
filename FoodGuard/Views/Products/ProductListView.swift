@@ -17,9 +17,9 @@ struct ProductListView: View {
     @State private var searchVisible = false
     @State private var confirmation: QuantityOperation?
     @State private var confirming = false
-    @State private var confirmationQuantity = "1"
+    @State private var confirmationQuantity: Int? = 1
     private var requestedQuantity: Int? {
-        confirmation?.quantity(from: confirmationQuantity)
+        confirmation?.validatedQuantity(confirmationQuantity)
     }
     private var visible: [Product] {
         store.items.filter {
@@ -72,8 +72,8 @@ struct ProductListView: View {
         .navigationBarTitleDisplayMode(.inline)
         .alert(confirmation?.status == .discarded ? "Wyrzucenie produktu" : "Zużycie produktu", isPresented: $confirming) {
             if let operation = confirmation {
-                if #available(iOS 16.0, *) {
-                    TextField("Liczba sztuk", text: $confirmationQuantity)
+                if #available(iOS 16.0, *), operation.product.quantity > 1 {
+                    TextField("Liczba sztuk", value: $confirmationQuantity, format: .number.grouping(.never))
                         .keyboardType(.numberPad)
                 }
                 Button(operation.status == .discarded ? "Wyrzuć" : "Zużyj", role: .destructive) {
@@ -90,10 +90,10 @@ struct ProductListView: View {
             Button("Anuluj", role: .cancel) { confirmation = nil }
         } message: {
             if let operation = confirmation {
-                if #available(iOS 16.0, *) {
+                if #available(iOS 16.0, *), operation.product.quantity > 1 {
                     Text("\(operation.product.name)\nWpisz liczbę sztuk od 1 do \(operation.product.quantity).")
                 } else {
-                    Text("Czy jesteś pewien?")
+                    Text("\(operation.product.name)\nCzy jesteś pewien?")
                 }
             }
         }
@@ -112,7 +112,7 @@ struct ProductListView: View {
         .onChange(of: history) { _ in expandedID = nil }
     }
     private func requestFinish(_ product: Product, as status: ProductStatus) {
-        confirmationQuantity = "1"
+        confirmationQuantity = 1
         confirmation = QuantityOperation(product: product, status: status)
         confirming = true
     }
