@@ -21,6 +21,26 @@
 		D09C110730A4684E00EFBA68 /* PersistentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09C110630A4684E00EFBA68 /* PersistentStore.swift */; };
 		D09C110930A4716800EFBA68 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09C110830A4716800EFBA68 /* Theme.swift */; };
 		D0A396DF30A4AC6D00C3B5F6 /* EditProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A396DE30A4AC6D00C3B5F6 /* EditProductView.swift */; };
+		3710A2167D4B7C1021CF133F /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E348EF06F3424042282C398D /* ScannerView.swift */; };
+		EABC6D44EDCBBD4DA1792CB7 /* BarcodeCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F07E4B07C536F4A68A4570 /* BarcodeCamera.swift */; };
+		57C1BE510BF184CC4F821CE9 /* ReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68E745E7B3BF9552F0C2E4FC /* ReminderView.swift */; };
+		A022BB9DF6B08A3508F4427B /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F970EF0EE9E9C27EA7A647FC /* ReminderScheduler.swift */; };
+		CD7668DA2A9DDC54E5DDDA7F /* ProductListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A1ED3B436C589C35F12C3DD /* ProductListView.swift */; };
+		7B43FCCC3F4FAC4EC6A0D338 /* QuantityOperationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CC4BF429F62E509BAE8929C /* QuantityOperationView.swift */; };
+		83DA5E0ED558CE0B31E41B60 /* SlidingProductCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5980DE039551750F26B4077B /* SlidingProductCard.swift */; };
+		9FF5396962702E7F55C4BBC0 /* ProductRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDF7EB28875A1CCFB418631 /* ProductRow.swift */; };
+		40CF439E94893562028A4417 /* InformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F79AB8A04E4DBACA4E76D66D /* InformationView.swift */; };
+		376E0015239E81DC279C15E2 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AA006C608D677866657A70 /* TutorialView.swift */; };
+		000385379EBE7BF677AB3F38 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA9E0A8E8DC01C4085202623 /* StatisticsView.swift */; };
+		4038C280824F22935D78419A /* WeeklyStatisticsChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = F959CD40E45652D50530ED50 /* WeeklyStatisticsChart.swift */; };
+		DC9DF4838FC2E8D3088C2215 /* FoodGuardEditorHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5DBFC98EE79956F320790 /* FoodGuardEditorHeader.swift */; };
+		B523EAE9E47397A26BEFA8D1 /* ProductArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 379B54CA7A1AE8257395639E /* ProductArtwork.swift */; };
+		CA53845F08F86B6EE94E29E8 /* BlurView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DBF53548F997C11D44CEE56 /* BlurView.swift */; };
+		6FD9396DC1A394A9D679F6CA /* StatisticsSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFB88AD94288524466077C7 /* StatisticsSnapshot.swift */; };
+		BC1DDB2E81494831B2F8E384 /* ProductListHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B46D04E8E93A61A0D486479E /* ProductListHeader.swift */; };
+		5F622204DD39B190E6E8A154 /* OpenFoodFactsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01385B62B99C7EA2AE51B0BF /* OpenFoodFactsService.swift */; };
+		7AA2A8F80B8FD251F6FE3D03 /* AppNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450692E89B91D19AE8296114 /* AppNavigationBar.swift */; };
+		48CA171042C286A5C16B3C40 /* MoreMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0CB86E07A86426115B1AC03 /* MoreMenu.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -58,6 +78,26 @@
 		D09C110630A4684E00EFBA68 /* PersistentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentStore.swift; sourceTree = "<group>"; };
 		D09C110830A4716800EFBA68 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		D0A396DE30A4AC6D00C3B5F6 /* EditProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProductView.swift; sourceTree = "<group>"; };
+		E348EF06F3424042282C398D /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
+		71F07E4B07C536F4A68A4570 /* BarcodeCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeCamera.swift; sourceTree = "<group>"; };
+		68E745E7B3BF9552F0C2E4FC /* ReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderView.swift; sourceTree = "<group>"; };
+		F970EF0EE9E9C27EA7A647FC /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
+		1A1ED3B436C589C35F12C3DD /* ProductListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListView.swift; sourceTree = "<group>"; };
+		5CC4BF429F62E509BAE8929C /* QuantityOperationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuantityOperationView.swift; sourceTree = "<group>"; };
+		5980DE039551750F26B4077B /* SlidingProductCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlidingProductCard.swift; sourceTree = "<group>"; };
+		9EDF7EB28875A1CCFB418631 /* ProductRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductRow.swift; sourceTree = "<group>"; };
+		F79AB8A04E4DBACA4E76D66D /* InformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InformationView.swift; sourceTree = "<group>"; };
+		C7AA006C608D677866657A70 /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
+		CA9E0A8E8DC01C4085202623 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		F959CD40E45652D50530ED50 /* WeeklyStatisticsChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyStatisticsChart.swift; sourceTree = "<group>"; };
+		D7A5DBFC98EE79956F320790 /* FoodGuardEditorHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodGuardEditorHeader.swift; sourceTree = "<group>"; };
+		379B54CA7A1AE8257395639E /* ProductArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductArtwork.swift; sourceTree = "<group>"; };
+		2DBF53548F997C11D44CEE56 /* BlurView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlurView.swift; sourceTree = "<group>"; };
+		9FFB88AD94288524466077C7 /* StatisticsSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsSnapshot.swift; sourceTree = "<group>"; };
+		B46D04E8E93A61A0D486479E /* ProductListHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListHeader.swift; sourceTree = "<group>"; };
+		01385B62B99C7EA2AE51B0BF /* OpenFoodFactsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsService.swift; sourceTree = "<group>"; };
+		450692E89B91D19AE8296114 /* AppNavigationBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationBar.swift; sourceTree = "<group>"; };
+		F0CB86E07A86426115B1AC03 /* MoreMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreMenu.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -113,6 +153,8 @@
 				D05C8A7030A465B000FC8E2D /* Category.swift */,
 				D05C8A6E30A4649300FC8E2D /* DefaultDefinitions.swift */,
 				D05C8A6C30A4642400FC8E2D /* Product.swift */,
+				9FFB88AD94288524466077C7 /* StatisticsSnapshot.swift */,
+				33E60BC2F25AB228CE29BFDB /* Services */,
 				D068A64F309B9BFD00D34163 /* FoodGuardApp.swift */,
 				D068A653309B9BFE00D34163 /* Assets.xcassets */,
 				D068A655309B9BFE00D34163 /* Preview Content */,
@@ -148,12 +190,94 @@
 		D0A396DD30A4AC5300C3B5F6 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				A121461E95694C9115B8A062 /* Scanner */,
+				FEA770691DE5B43D75625A48 /* Reminders */,
+				CD5A99347CCA139BB52AC6A6 /* Products */,
+				9242FF94667C97643E49FB05 /* Information */,
+				012FB0D00141DA3D850B3448 /* Statistics */,
+				0E3C05E7940CC0E172B8E468 /* Components */,
+				68A81F7A71E1C521B6A1A019 /* Navigation */,
 				D09C110830A4716800EFBA68 /* Theme.swift */,
 				D068A651309B9BFD00D34163 /* ContentView.swift */,
 				D0A396DE30A4AC6D00C3B5F6 /* EditProductView.swift */,
 				D05FF21130A5103900C705AC /* EditCategoriesView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		A121461E95694C9115B8A062 /* Scanner */ = {
+			isa = PBXGroup;
+			children = (
+				E348EF06F3424042282C398D /* ScannerView.swift */,
+				71F07E4B07C536F4A68A4570 /* BarcodeCamera.swift */,
+			);
+			path = Scanner;
+			sourceTree = "<group>";
+		};
+		FEA770691DE5B43D75625A48 /* Reminders */ = {
+			isa = PBXGroup;
+			children = (
+				68E745E7B3BF9552F0C2E4FC /* ReminderView.swift */,
+			);
+			path = Reminders;
+			sourceTree = "<group>";
+		};
+		33E60BC2F25AB228CE29BFDB /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F970EF0EE9E9C27EA7A647FC /* ReminderScheduler.swift */,
+				01385B62B99C7EA2AE51B0BF /* OpenFoodFactsService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CD5A99347CCA139BB52AC6A6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A1ED3B436C589C35F12C3DD /* ProductListView.swift */,
+				5CC4BF429F62E509BAE8929C /* QuantityOperationView.swift */,
+				5980DE039551750F26B4077B /* SlidingProductCard.swift */,
+				9EDF7EB28875A1CCFB418631 /* ProductRow.swift */,
+				B46D04E8E93A61A0D486479E /* ProductListHeader.swift */,
+			);
+			path = Products;
+			sourceTree = "<group>";
+		};
+		9242FF94667C97643E49FB05 /* Information */ = {
+			isa = PBXGroup;
+			children = (
+				F79AB8A04E4DBACA4E76D66D /* InformationView.swift */,
+				C7AA006C608D677866657A70 /* TutorialView.swift */,
+			);
+			path = Information;
+			sourceTree = "<group>";
+		};
+		012FB0D00141DA3D850B3448 /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				CA9E0A8E8DC01C4085202623 /* StatisticsView.swift */,
+				F959CD40E45652D50530ED50 /* WeeklyStatisticsChart.swift */,
+			);
+			path = Statistics;
+			sourceTree = "<group>";
+		};
+		0E3C05E7940CC0E172B8E468 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				D7A5DBFC98EE79956F320790 /* FoodGuardEditorHeader.swift */,
+				379B54CA7A1AE8257395639E /* ProductArtwork.swift */,
+				2DBF53548F997C11D44CEE56 /* BlurView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		68A81F7A71E1C521B6A1A019 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				450692E89B91D19AE8296114 /* AppNavigationBar.swift */,
+				F0CB86E07A86426115B1AC03 /* MoreMenu.swift */,
+			);
+			path = Navigation;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -286,6 +410,26 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3710A2167D4B7C1021CF133F /* ScannerView.swift in Sources */,
+				EABC6D44EDCBBD4DA1792CB7 /* BarcodeCamera.swift in Sources */,
+				57C1BE510BF184CC4F821CE9 /* ReminderView.swift in Sources */,
+				A022BB9DF6B08A3508F4427B /* ReminderScheduler.swift in Sources */,
+				CD7668DA2A9DDC54E5DDDA7F /* ProductListView.swift in Sources */,
+				7B43FCCC3F4FAC4EC6A0D338 /* QuantityOperationView.swift in Sources */,
+				83DA5E0ED558CE0B31E41B60 /* SlidingProductCard.swift in Sources */,
+				9FF5396962702E7F55C4BBC0 /* ProductRow.swift in Sources */,
+				40CF439E94893562028A4417 /* InformationView.swift in Sources */,
+				376E0015239E81DC279C15E2 /* TutorialView.swift in Sources */,
+				000385379EBE7BF677AB3F38 /* StatisticsView.swift in Sources */,
+				4038C280824F22935D78419A /* WeeklyStatisticsChart.swift in Sources */,
+				DC9DF4838FC2E8D3088C2215 /* FoodGuardEditorHeader.swift in Sources */,
+				B523EAE9E47397A26BEFA8D1 /* ProductArtwork.swift in Sources */,
+				CA53845F08F86B6EE94E29E8 /* BlurView.swift in Sources */,
+				6FD9396DC1A394A9D679F6CA /* StatisticsSnapshot.swift in Sources */,
+				BC1DDB2E81494831B2F8E384 /* ProductListHeader.swift in Sources */,
+				5F622204DD39B190E6E8A154 /* OpenFoodFactsService.swift in Sources */,
+				7AA2A8F80B8FD251F6FE3D03 /* AppNavigationBar.swift in Sources */,
+				48CA171042C286A5C16B3C40 /* MoreMenu.swift in Sources */,
 				D068A652309B9BFD00D34163 /* ContentView.swift in Sources */,
 				D05FF21230A5103900C705AC /* EditCategoriesView.swift in Sources */,
 				D05C8A7130A465B000FC8E2D /* Category.swift in Sources */,
