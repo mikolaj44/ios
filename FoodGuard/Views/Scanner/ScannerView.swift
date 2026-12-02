@@ -27,7 +27,14 @@ struct ScannerView: View {
             Spacer()
         }
         .padding().navigationTitle("Skaner")
-        .toolbar { Button("Zamknij") { dismiss() } }
+        .toolbar {
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+            }
+            .accessibilityLabel("Zamknij")
+        }
         .onChange(of: product) { item in
             if let item = item { onDraft(item); dismiss() }
         }
