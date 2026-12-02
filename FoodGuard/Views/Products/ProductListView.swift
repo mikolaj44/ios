@@ -116,6 +116,7 @@ struct ProductListView: View {
         confirmation = QuantityOperation(product: product, status: status)
         confirming = true
     }
+    @MainActor
     private func finish(_ product: Product, as status: ProductStatus, quantity: Int? = nil) {
         guard let i = store.items.firstIndex(where: { $0.id == product.id }),
               store.items[i].status == .active,
@@ -131,9 +132,15 @@ struct ProductListView: View {
             items.append(completed)
             undoCreatedID = completed.id
             store.items = items
-            return
+        } else {
+            var changed = product
+            changed.status = status
+            changed.statusChangedAt = status == .active ? nil : Date()
+            store.items[i] = changed
         }
-        var changed = product; changed.status = status; changed.statusChangedAt = status == .active ? nil : Date()
-        store.items[i] = changed
+
+        if store.storageError == nil {
+            ProductSoundPlayer.shared.play(for: status)
+        }
     }
 }

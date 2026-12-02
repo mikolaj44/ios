@@ -25,6 +25,9 @@
 		EABC6D44EDCBBD4DA1792CB7 /* BarcodeCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F07E4B07C536F4A68A4570 /* BarcodeCamera.swift */; };
 		57C1BE510BF184CC4F821CE9 /* ReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68E745E7B3BF9552F0C2E4FC /* ReminderView.swift */; };
 		A022BB9DF6B08A3508F4427B /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F970EF0EE9E9C27EA7A647FC /* ReminderScheduler.swift */; };
+		ACBA6684298B4F148790E899 /* ProductSoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E95EE60224473F86C8B758 /* ProductSoundPlayer.swift */; };
+		8A83ED0D66C3463CB5E803B1 /* consume.wav in Resources */ = {isa = PBXBuildFile; fileRef = 5B977356615B4AC897798CE8 /* consume.wav */; };
+		3BAD84B46B8547B0AE8456F7 /* discard.wav in Resources */ = {isa = PBXBuildFile; fileRef = FC47FCB4CC2C4886A9A3DBA9 /* discard.wav */; };
 		CD7668DA2A9DDC54E5DDDA7F /* ProductListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A1ED3B436C589C35F12C3DD /* ProductListView.swift */; };
 		7B43FCCC3F4FAC4EC6A0D338 /* QuantityOperationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CC4BF429F62E509BAE8929C /* QuantityOperationView.swift */; };
 		83DA5E0ED558CE0B31E41B60 /* SlidingProductCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5980DE039551750F26B4077B /* SlidingProductCard.swift */; };
@@ -82,6 +85,9 @@
 		71F07E4B07C536F4A68A4570 /* BarcodeCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeCamera.swift; sourceTree = "<group>"; };
 		68E745E7B3BF9552F0C2E4FC /* ReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderView.swift; sourceTree = "<group>"; };
 		F970EF0EE9E9C27EA7A647FC /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
+		22E95EE60224473F86C8B758 /* ProductSoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductSoundPlayer.swift; sourceTree = "<group>"; };
+		5B977356615B4AC897798CE8 /* consume.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = consume.wav; sourceTree = "<group>"; };
+		FC47FCB4CC2C4886A9A3DBA9 /* discard.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = discard.wav; sourceTree = "<group>"; };
 		1A1ED3B436C589C35F12C3DD /* ProductListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListView.swift; sourceTree = "<group>"; };
 		5CC4BF429F62E509BAE8929C /* QuantityOperationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuantityOperationView.swift; sourceTree = "<group>"; };
 		5980DE039551750F26B4077B /* SlidingProductCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlidingProductCard.swift; sourceTree = "<group>"; };
@@ -157,6 +163,7 @@
 				33E60BC2F25AB228CE29BFDB /* Services */,
 				D068A64F309B9BFD00D34163 /* FoodGuardApp.swift */,
 				D068A653309B9BFE00D34163 /* Assets.xcassets */,
+				B59B35B85BED49348C518C7F /* Sounds */,
 				D068A655309B9BFE00D34163 /* Preview Content */,
 			);
 			path = FoodGuard;
@@ -227,8 +234,19 @@
 			children = (
 				F970EF0EE9E9C27EA7A647FC /* ReminderScheduler.swift */,
 				01385B62B99C7EA2AE51B0BF /* OpenFoodFactsService.swift */,
+				22E95EE60224473F86C8B758 /* ProductSoundPlayer.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		B59B35B85BED49348C518C7F /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				5B977356615B4AC897798CE8 /* consume.wav */,
+				FC47FCB4CC2C4886A9A3DBA9 /* discard.wav */,
+			);
+			name = Sounds;
+			path = Resources/Sounds;
 			sourceTree = "<group>";
 		};
 		CD5A99347CCA139BB52AC6A6 /* Products */ = {
@@ -386,6 +404,8 @@
 			files = (
 				D068A657309B9BFE00D34163 /* Preview Assets.xcassets in Resources */,
 				D068A654309B9BFE00D34163 /* Assets.xcassets in Resources */,
+				8A83ED0D66C3463CB5E803B1 /* consume.wav in Resources */,
+				3BAD84B46B8547B0AE8456F7 /* discard.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -414,6 +434,7 @@
 				EABC6D44EDCBBD4DA1792CB7 /* BarcodeCamera.swift in Sources */,
 				57C1BE510BF184CC4F821CE9 /* ReminderView.swift in Sources */,
 				A022BB9DF6B08A3508F4427B /* ReminderScheduler.swift in Sources */,
+				ACBA6684298B4F148790E899 /* ProductSoundPlayer.swift in Sources */,
 				CD7668DA2A9DDC54E5DDDA7F /* ProductListView.swift in Sources */,
 				7B43FCCC3F4FAC4EC6A0D338 /* QuantityOperationView.swift in Sources */,
 				83DA5E0ED558CE0B31E41B60 /* SlidingProductCard.swift in Sources */,
