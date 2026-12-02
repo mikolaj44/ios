@@ -82,9 +82,9 @@ struct EditProductView: View {
 
                 Button(action: save) {
                     Text(isEdit ? "Zapisz zmiany" : "Dodaj produkt")
-                        .font(.system(size: 17, weight: .medium)).foregroundColor(.primary)
+                        .font(.system(size: 17, weight: .medium)).foregroundColor(.white)
                         .frame(maxWidth: .infinity).frame(height: 48)
-                        .background(.regularMaterial, in: Capsule())
+                        .background(AppTheme.green, in: Capsule())
                         .overlay(Capsule().stroke(Color.white.opacity(0.8)))
                 }
                 .disabled(draft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
