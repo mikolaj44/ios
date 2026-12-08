@@ -42,3 +42,34 @@ struct ProductRow: View {
         formatter.dateFormat = "H:mm dd.MM.yyyy"; return formatter
     }()
 }
+
+struct ParticleBurst: View {
+    let color: Color
+    @State private var isEmitting = false
+    private let particleCount = 18
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                ForEach(0..<particleCount, id: \.self) { index in
+                    let angle = Double(index) * (2 * .pi / Double(particleCount))
+                    let distance = isEmitting ? 48 + Double(index % 3) * 14 : 0
+                    let diameter = CGFloat(index % 3 + 3)
+                    Circle()
+                        .fill(index.isMultiple(of: 3) ? color : color.opacity(0.7))
+                        .frame(width: diameter, height: diameter)
+                        .position(
+                            x: geometry.size.width / 2 + CGFloat(cos(angle) * distance),
+                            y: geometry.size.height / 2 + CGFloat(sin(angle) * distance)
+                        )
+                        .opacity(isEmitting ? 0 : 1)
+                }
+            }
+            .onAppear {
+                withAnimation(.easeOut(duration: 0.55)) {
+                    isEmitting = true
+                }
+            }
+        }
+    }
+}

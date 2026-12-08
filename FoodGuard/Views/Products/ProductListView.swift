@@ -18,6 +18,7 @@ struct ProductListView: View {
     @State private var confirmation: QuantityOperation?
     @State private var confirming = false
     @State private var confirmationQuantity: Int? = 1
+    @State private var animatingCompletionStatuses: [UUID: ProductStatus] = [:]
     private var requestedQuantity: Int? {
         confirmation?.validatedQuantity(confirmationQuantity)
     }
@@ -51,10 +52,14 @@ struct ProductListView: View {
                             .shadow(color: .black.opacity(0.14), radius: 1.5, y: 1)
                     } else {
                     SlidingProductCard(product: product, expanded: expandedID == product.id,
+                        completionColor: animatingCompletionStatuses[product.id].map {
+                            $0 == .consumed ? AppTheme.green : .red
+                        },
                         toggle: { withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { expandedID = expandedID == product.id ? nil : product.id } },
                         consume: { requestFinish(product, as: .consumed) },
                         edit: { editing = product },
                         discard: { requestFinish(product, as: .discarded) })
+                        .transition(.opacity.combined(with: .scale(scale: 0.96)))
                     }
                 }
             if !history, let previous = undo {
@@ -118,6 +123,26 @@ struct ProductListView: View {
     }
     @MainActor
     private func finish(_ product: Product, as status: ProductStatus, quantity: Int? = nil) {
+        guard let i = store.items.firstIndex(where: { $0.id == product.id }),
+              store.items[i].status == .active,
+              (quantity ?? product.quantity) >= 1,
+              (quantity ?? product.quantity) <= store.items[i].quantity else { return }
+        if status != .active, (quantity ?? product.quantity) == store.items[i].quantity {
+            guard animatingCompletionStatuses[product.id] == nil else { return }
+            animatingCompletionStatuses[product.id] = status
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
+                    self.applyFinish(product, as: status, quantity: quantity)
+                    self.animatingCompletionStatuses.removeValue(forKey: product.id)
+                }
+            }
+            return
+        }
+        applyFinish(product, as: status, quantity: quantity)
+    }
+
+    @MainActor
+    private func applyFinish(_ product: Product, as status: ProductStatus, quantity: Int?) {
         guard let i = store.items.firstIndex(where: { $0.id == product.id }),
               store.items[i].status == .active,
               (quantity ?? product.quantity) >= 1,

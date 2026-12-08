@@ -3,6 +3,7 @@ import SwiftUI
 struct SlidingProductCard: View {
     let product: Product
     let expanded: Bool
+    let completionColor: Color?
     let toggle: () -> Void
     let consume: () -> Void
     let edit: () -> Void
@@ -36,11 +37,17 @@ struct SlidingProductCard: View {
             .clipShape(RoundedRectangle(cornerRadius: 15))
             .overlay(RoundedRectangle(cornerRadius: 15).stroke(Color.primary.opacity(0.08)))
             .shadow(color: .black.opacity(0.14), radius: 1.5, y: 1)
+            .overlay {
+                if let color = completionColor {
+                    ParticleBurst(color: color).allowsHitTesting(false)
+                }
+            }
             .gesture(DragGesture(minimumDistance: 25).onEnded { value in
                 guard abs(value.translation.width) > abs(value.translation.height) else { return }
                 if (value.translation.width < 0 && !expanded) || (value.translation.width > 0 && expanded) { toggle() }
             })
         }.frame(height: 84)
+            .allowsHitTesting(completionColor == nil)
     }
     private func action(_ title: String, icon: String, color: Color, perform: @escaping () -> Void) -> some View {
         Button(action: perform) {
