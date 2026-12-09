@@ -53,11 +53,12 @@ struct ParticleBurst: View {
             ZStack {
                 ForEach(0..<particleCount, id: \.self) { index in
                     let angle = Double(index) * (2 * .pi / Double(particleCount))
-                    let distance = isEmitting ? 48 + Double(index % 3) * 14 : 0
-                    let diameter = CGFloat(index % 3 + 3)
+                    let distance = isEmitting ? 48 + Double(index % 3) * 49 : 0
+                    let diameter = CGFloat((index % 2) * 3 + (index % 3) * 2 + 5)
+                    let usedDiameter = isEmitting ? 0 : diameter
                     Circle()
                         .fill(index.isMultiple(of: 3) ? color : color.opacity(0.7))
-                        .frame(width: diameter, height: diameter)
+                        .frame(width: usedDiameter, height: usedDiameter)
                         .position(
                             x: geometry.size.width / 2 + CGFloat(cos(angle) * distance),
                             y: geometry.size.height / 2 + CGFloat(sin(angle) * distance)
